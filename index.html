@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bar-Tender's Guide 1862 — Suite Mixology | Digital Creator Lab</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tipografia Storica 1862 + Numeri Tabellari Leggibili -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Playfair Display', 'serif'],
+            serif: ['Crimson Text', 'Georgia', 'serif'],
+            fell: ['IM Fell English', 'serif'],
+          },
+          colors: {
+            parchment: {
+              light: '#F7EFE0',
+              DEFAULT: '#F2E6CC',
+              dark: '#E6D3AC',
+              deeper: '#D8C090'
+            },
+            ink: {
+              DEFAULT: '#23170E',
+              soft: '#463322',
+              muted: '#6E543C'
+            },
+            brass: {
+              light: '#D4AC5D',
+              DEFAULT: '#B68938',
+              dark: '#8C621E',
+              deep: '#664410'
+            },
+            oxblood: '#7A231D',
+            sage: '#2C5E3B'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #EAD8B1;
+      color: #23170E;
+      font-family: 'Crimson Text', Georgia, serif;
+      background-image:
+        radial-gradient(ellipse at top, rgba(255, 250, 240, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse at bottom, rgba(140, 98, 30, 0.16) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, rgba(35, 23, 14, 0.018) 0px, rgba(35, 23, 14, 0.018) 1px, transparent 1px, transparent 4px);
+      min-height: 100vh;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Doppia cornice tipografica 1862 */
+    .vintage-frame {
+      background-color: #F5ECDA;
+      border: 2px solid #23170E;
+      box-shadow:
+        inset 0 0 0 3px #F5ECDA,
+        inset 0 0 0 4px #8C621E,
+        0 6px 20px rgba(35, 23, 14, 0.12);
+    }
+
+    .vintage-subcard {
+      background-color: #FAF4E8;
+      border: 1px solid #8C621E;
+      box-shadow: inset 0 0 0 2px #FAF4E8, inset 0 0 0 3px rgba(140, 98, 30, 0.25);
+    }
+
+    /* Pulsante Ottone Brunito */
+    .brass-btn {
+      background: linear-gradient(180deg, #C79A46 0%, #9E7024 100%);
+      color: #FFFBF2;
+      border: 1px solid #3D2608;
+      text-shadow: 0 1px 1px rgba(35, 23, 14, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 245, 215, 0.45), 0 2px 5px rgba(35, 23, 14, 0.22);
+      transition: all 0.18s ease;
+    }
+
+    .brass-btn:hover {
+      background: linear-gradient(180deg, #D3A753 0%, #AC7C2B 100%);
+      transform: translateY(-1px);
+    }
+
+    .brass-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Pulsante Inchiostro Scuro */
+    .ink-btn {
+      background-color: #23170E;
+      color: #F5ECDA;
+      border: 1px solid #8C621E;
+      transition: all 0.18s ease;
+    }
+
+    .ink-btn:hover {
+      background-color: #3A2718;
+    }
+
+    /* Input e Select Vintage */
+    .vintage-input {
+      background-color: #FFFDF8;
+      border: 1.5px solid #7A5832;
+      color: #23170E;
+      font-family: 'Crimson Text', Georgia, serif;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .vintage-input:focus {
+      outline: none;
+      border-color: #23170E;
+      box-shadow: 0 0 0 3px rgba(182, 137, 56, 0.28);
+    }
+
+    /* Fregio divisore tipografico */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #8C621E;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #8C621E;
+    }
+    .ornament-divider:not(:empty)::before {
+      margin-right: 0.75em;
+    }
+    .ornament-divider:not(:empty)::after {
+      margin-left: 0.75em;
+    }
+
+    /* Tab attiva / inattiva */
+    .tab-btn-active {
+      background: linear-gradient(180deg, #2D1E12 0%, #1B110A 100%);
+      color: #F5ECDA;
+      border: 1.5px solid #8C621E;
+      box-shadow: inset 0 0 0 1px #D4AC5D, 0 3px 8px rgba(35, 23, 14, 0.25);
+    }
+
+    .tab-btn-inactive {
+      background-color: #F5ECDA;
+      color: #23170E;
+      border: 1.5px solid #9E7B4F;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #EAD7B2;
+      border-color: #23170E;
+    }
+
+    /* Slider Ottone */
+    input[type="range"] {
+      accent-color: #8C621E;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6D3AC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8C621E;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col selection:bg-brass selection:text-white">
+
+  <!-- HEADER STORICO 1862 -->
+  <header class="border-b-2 border-ink bg-parchment shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <!-- Barra Superiore Utility -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-brass-dark/40">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 text-[11px] font-display font-bold tracking-[0.18em] uppercase bg-ink text-parchment-light rounded">
+            Digital Creator Lab
+          </span>
+          <span class="hidden sm:inline text-xs italic text-ink-soft font-semibold">
+            Anno Domini 1862 • Edizione da Banco
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btnOpenGuide" class="px-3 py-1.5 rounded text-xs font-bold ink-btn flex items-center gap-1.5 cursor-pointer">
+            <span>📜</span>
+            <span data-i18n="guideBtn">Guida Rapida</span>
+          </button>
+
+          <button type="button" id="btnOpenSignature" class="px-3 py-1.5 rounded text-xs font-bold brass-btn flex items-center gap-1.5 cursor-pointer">
+            <span>⚗️</span>
+            <span data-i18n="signatureBtn">Cocktail Signature</span>
+          </button>
+
+          <button type="button" id="btnDownloadTop" class="px-3 py-1.5 rounded text-xs font-bold ink-btn flex items-center gap-1.5 cursor-pointer">
+            <span>✒️</span>
+            <span data-i18n="downloadShortBtn">Scarica HTML</span>
+          </button>
+
+          <!-- Toggle Lingua IT / EN -->
+          <div class="flex items-center border border-ink rounded overflow-hidden bg-parchment-light" role="group" aria-label="Language toggle">
+            <button type="button" id="langIT" class="px-2.5 py-1 text-xs font-display font-bold bg-ink text-parchment-light cursor-pointer">IT</button>
+            <button type="button" id="langEN" class="px-2.5 py-1 text-xs font-display font-bold text-ink hover:bg-parchment-dark cursor-pointer">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intestazione Tipografica del Trattato -->
+      <div class="text-center space-y-1">
+        <p class="font-display text-xs sm:text-sm tracking-[0.25em] uppercase text-brass-deep font-bold">
+          ✦ THE BAR-TENDER'S GUIDE ✦
+        </p>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-wide text-ink uppercase leading-tight" data-i18n="mainTitle">
+          Il Laboratorio del Professore 1862
+        </h1>
+        <p class="font-fell italic text-base sm:text-lg text-ink-soft max-w-2xl mx-auto" data-i18n="mainSubtitle">
+          Cinque Strumenti di Precisione per il Banco, l'Archivio Completo dei 102 Cocktail IBA e Creatore Ricette Signature.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-5 py-6 space-y-6">
+
+    <!-- BARRA DI NAVIGAZIONE A 6 SCHEDE (5 STRUMENTI + ARCHIVIO 102 IBA) -->
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" role="tablist" aria-label="Strumenti Mixology e Archivio IBA">
+      <button type="button" data-tab="batch" class="nav-tab tab-btn-active rounded-lg px-3 py-3 text-left transition cursor-pointer flex flex-col justify-between">
+        <span class="text-[10px] font-display uppercase tracking-widest opacity-80">I. Bottiglie</span>
+        <span class="text-sm font-bold leading-snug mt-0.5" data-i18n="tab1Nav">Pre-Batch & Diluizione</span>
+      </button>
+
+      <button type="button" data-tab="cost" class="nav-tab tab-btn-inactive rounded-lg px-3 py-3 text-left transition cursor-pointer flex flex-col justify-between">
+        <span class="text-[10px] font-display uppercase tracking-widest opacity-80">II. Contabilità</span>
+        <span class="text-sm font-bold leading-snug mt-0.5" data-i18n="tab2Nav">Food Cost & Pricing</span>
+      </button>
+
+      <button type="button" data-tab="syrup" class="nav-tab tab-btn-inactive rounded-lg px-3 py-3 text-left transition cursor-pointer flex flex-col justify-between">
+        <span class="text-[10px] font-display uppercase tracking-widest opacity-80">III. Spezieria</span>
+        <span class="text-sm font-bold leading-snug mt-0.5" data-i18n="tab3Nav">Sciroppi & Acidità</span>
+      </button>
+
+      <button type="button" data-tab="abv" class="nav-tab tab-btn-inactive rounded-lg px-3 py-3 text-left transition cursor-pointer flex flex-col justify-between">
+        <span class="text-[10px] font-display uppercase tracking-widest opacity-80">IV. Misure</span>
+        <span class="text-sm font-bold leading-snug mt-0.5" data-i18n="tab4Nav">Unità & ABV Reale</span>
+      </button>
+
+      <button type="button" data-tab="leftover" class="nav-tab tab-btn-inactive rounded-lg px-3 py-3 text-left transition cursor-pointer flex flex-col justify-between">
+        <span class="text-[10px] font-display uppercase tracking-widest opacity-80">V. Ricettario</span>
+        <span class="text-sm font-bold leading-snug mt-0.5" data-i18n="tab5Nav">Svuota-Bottigliera</span>
+      </button>
+
+      <button type="button" data-tab="iba" class="nav-tab tab-btn-inactive col-span-2 sm:col-span-1 rounded-lg px-3 py-3 text-left transition cursor-pointer flex flex-col justify-between">
+        <span class="text-[10px] font-display uppercase tracking-widest opacity-80">VI. Codex</span>
+        <span class="text-sm font-bold leading-snug mt-0.5" data-i18n="tab6Nav">Archivio 102 IBA</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: PRE-BATCH & DILUIZIONE                                       -->
+    <!-- =================================================================== -->
+    <section id="panel-batch" class="tab-panel vintage-frame rounded-xl p-4 sm:p-7 space-y-6">
+      <div class="border-b border-brass-dark/40 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-brass-deep font-bold">Capitolo I</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="t1Heading">Calcolatore Pre-Batch & Diluizione Bottiglie</h2>
+          <p class="text-sm sm:text-base text-ink-soft" data-i18n="t1Sub">Scala qualsiasi ricetta al millilitro esatto per bottiglie pronte al servizio, includendo l'acqua di diluizione.</p>
+        </div>
+
+        <!-- Preset Rapidi -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold uppercase text-ink-muted mr-1" data-i18n="presetsLabel">Ricette:</span>
+          <button type="button" data-preset="negroni" class="batch-preset px-2.5 py-1 rounded text-xs font-bold border border-ink bg-parchment hover:bg-parchment-dark cursor-pointer">Negroni</button>
+          <button type="button" data-preset="daiquiri" class="batch-preset px-2.5 py-1 rounded text-xs font-bold border border-ink bg-parchment hover:bg-parchment-dark cursor-pointer">Daiquiri 1862</button>
+          <button type="button" data-preset="oldfashioned" class="batch-preset px-2.5 py-1 rounded text-xs font-bold border border-ink bg-parchment hover:bg-parchment-dark cursor-pointer">Old Fashioned</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Colonna Sinistra: Ricetta & Parametri -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="vintage-subcard rounded-lg p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-display font-bold uppercase tracking-wider text-ink" data-i18n="t1DrinkNameLabel">Nome della Preparazione</label>
+              <button type="button" id="btnAddBatchRow" class="px-3 py-1 rounded text-xs font-bold brass-btn cursor-pointer" data-i18n="addIngBtn">+ Aggiungi Ingrediente</button>
+            </div>
+            <div class="relative">
+              <input type="text" id="batchDrinkName" value="Negroni Classico" autocomplete="off" placeholder="Clicca per scegliere uno dei 102 cocktail IBA o scrivi..." class="vintage-input w-full rounded px-3 py-2 text-base pr-24">
+              <button type="button" id="btnToggleIbaDropdown" class="absolute right-1.5 top-1.5 px-2.5 py-1 rounded text-[11px] font-display font-bold uppercase ink-btn cursor-pointer">
+                102 IBA ▾
+              </button>
+              <div id="batchIbaDropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-64 overflow-y-auto bg-parchment-light border-2 border-ink rounded-lg shadow-xl divide-y divide-brass-dark/25">
+                <!-- Finestra verticale popolata dinamicamente con tutti i 102 cocktail IBA -->
+              </div>
+            </div>
+
+            <!-- Intestazione Colonne Ingredienti -->
+            <div class="grid grid-cols-12 gap-2 text-[11px] font-display font-bold uppercase text-ink-muted pt-2 border-t border-brass-dark/25">
+              <div class="col-span-6" data-i18n="colIngredient">Ingrediente</div>
+              <div class="col-span-3" data-i18n="colQty">Dose</div>
+              <div class="col-span-2" data-i18n="colUnit">Unità</div>
+              <div class="col-span-1 text-center">✕</div>
+            </div>
+
+            <div id="batchIngredientsList" class="space-y-2">
+              <!-- Righe dinamiche -->
+            </div>
+          </div>
+
+          <!-- Parametri Bottiglia e Diluizione -->
+          <div class="vintage-subcard rounded-lg p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-display font-bold uppercase tracking-wider text-ink mb-1" data-i18n="t1BottleCapLabel">Capacità Singola Bottiglia</label>
+              <select id="batchBottleSize" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+                <option value="700">700 ml (70 cl Standard)</option>
+                <option value="750">750 ml (75 cl)</option>
+                <option value="1000" selected>1000 ml (1 Litro)</option>
+                <option value="1500">1500 ml (Magnum 1.5 L)</option>
+                <option value="custom" data-i18n="customSizeOpt">Capacità personalizzata (ml)</option>
+              </select>
+              <input type="number" id="batchCustomSize" value="500" min="50" step="10" class="vintage-input w-full rounded px-3 py-1.5 text-sm mt-2 hidden" placeholder="ml">
+            </div>
+
+            <div>
+              <label class="block text-xs font-display font-bold uppercase tracking-wider text-ink mb-1" data-i18n="t1BottleCountLabel">Numero di Bottiglie</label>
+              <input type="number" id="batchBottleCount" value="2" min="1" max="100" step="1" class="vintage-input w-full rounded px-3 py-2 text-base">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-display font-bold uppercase tracking-wider text-ink mb-1" data-i18n="t1DilutionLabel">Tecnica & Diluizione Acqua (%)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="batchDilutionPreset" class="vintage-input sm:col-span-2 rounded px-3 py-2 text-base cursor-pointer">
+                  <option value="18" selected data-i18n="dilStirred">Mescolato / Stirred (+18% acqua)</option>
+                  <option value="25" data-i18n="dilShaken">Shakerato / Shaken (+25% acqua)</option>
+                  <option value="10" data-i18n="dilBuilt">Diretto / Built (+10% acqua)</option>
+                  <option value="0" data-i18n="dilNone">Senza diluizione (0% - solo base)</option>
+                  <option value="custom" data-i18n="dilCustom">Percentuale manuale (%)</option>
+                </select>
+                <div class="relative">
+                  <input type="number" id="batchDilutionValue" value="18" min="0" max="100" step="1" class="vintage-input w-full rounded px-3 py-2 text-base pr-7">
+                  <span class="absolute right-3 top-2.5 text-sm font-bold text-ink-muted">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonna Destra: Risultati & Etichetta Bottiglia -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="vintage-subcard rounded-lg p-5 space-y-4 border-2 border-ink">
+            <div class="ornament-divider font-display text-xs font-bold uppercase tracking-widest" data-i18n="t1ResultHeader">
+              Formula di Imbottigliamento
+            </div>
+
+            <!-- KPI Riepilogo -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-parchment rounded p-2.5 border border-brass-dark/40">
+                <span class="block text-[10px] uppercase font-bold text-ink-muted" data-i18n="kpiTotalVol">Volume Totale</span>
+                <span id="batchTotalVolOut" class="text-lg sm:text-xl font-extrabold text-ink">2000 ml</span>
+              </div>
+              <div class="bg-parchment rounded p-2.5 border border-brass-dark/40">
+                <span class="block text-[10px] uppercase font-bold text-ink-muted" data-i18n="kpiWater">Acqua Natura</span>
+                <span id="batchWaterOut" class="text-lg sm:text-xl font-extrabold text-oxblood">305 ml</span>
+              </div>
+              <div class="bg-parchment rounded p-2.5 border border-brass-dark/40">
+                <span class="block text-[10px] uppercase font-bold text-ink-muted" data-i18n="kpiServings">Drink Ricavati</span>
+                <span id="batchServingsOut" class="text-lg sm:text-xl font-extrabold text-sage">18.8</span>
+              </div>
+            </div>
+
+            <!-- Lista Dosi Calcolate -->
+            <div id="batchBreakdownList" class="divide-y divide-brass-dark/25 text-base">
+              <!-- Popolato da JS -->
+            </div>
+
+            <!-- Box Etichetta Bottiglia -->
+            <div class="pt-2 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-ink" data-i18n="t1LabelBoxTitle">Etichetta per Bottiglia di Servizio</span>
+                <button type="button" id="btnCopyBatchLabel" class="px-3 py-1 rounded text-xs font-bold brass-btn cursor-pointer" data-i18n="copyLabelBtn">
+                  📋 Copia Etichetta
+                </button>
+              </div>
+              <pre id="batchLabelPreview" class="bg-parchment-light border border-dashed border-ink p-3 rounded text-xs sm:text-sm font-serif whitespace-pre-wrap text-ink leading-relaxed"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: COST-CONTROL & DRINK PRICING (FOOD COST)                     -->
+    <!-- =================================================================== -->
+    <section id="panel-cost" class="tab-panel hidden vintage-frame rounded-xl p-4 sm:p-7 space-y-6">
+      <div class="border-b border-brass-dark/40 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-brass-deep font-bold">Capitolo II</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="t2Heading">Cost-Control & Drink Pricing (Food Cost)</h2>
+          <p class="text-sm sm:text-base text-ink-soft" data-i18n="t2Sub">Calcola il costo reale a bicchiere, il margine netto e il prezzo di vendita consigliato sul menu.</p>
+        </div>
+        <button type="button" id="btnAddCostRow" class="px-3.5 py-2 rounded text-xs font-bold brass-btn self-start sm:self-auto cursor-pointer" data-i18n="addIngBtn">+ Aggiungi Ingrediente</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input Costi -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="vintage-subcard rounded-lg p-4 space-y-3">
+            <div class="hidden sm:grid grid-cols-12 gap-2 text-[11px] font-display font-bold uppercase text-ink-muted pb-1 border-b border-brass-dark/25">
+              <div class="col-span-4" data-i18n="colIngredient">Ingrediente</div>
+              <div class="col-span-3" data-i18n="t2ColBottleCost">Costo Bott. (€)</div>
+              <div class="col-span-2" data-i18n="t2ColBottleMl">Bott. (ml)</div>
+              <div class="col-span-2" data-i18n="t2ColPourMl">Dose (ml)</div>
+              <div class="col-span-1 text-center">✕</div>
+            </div>
+
+            <div id="costIngredientsList" class="space-y-2.5">
+              <!-- Popolato via JS -->
+            </div>
+          </div>
+
+          <!-- Extra Fissi, IVA e Target Food Cost -->
+          <div class="vintage-subcard rounded-lg p-4 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t2ExtraCostLabel">Ghiaccio / Garnish (€)</label>
+                <input type="number" id="costExtraGlass" value="0.35" min="0" step="0.05" class="vintage-input w-full rounded px-3 py-2 text-base">
+              </div>
+              <div>
+                <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t2VatLabel">Aliquota IVA (%)</label>
+                <select id="costVatRate" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+                  <option value="10" selected>10% (Somministrazione)</option>
+                  <option value="22">22% (Ordinaria)</option>
+                  <option value="0">0% (Esente / Netto)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t2MenuPriceLabel">Tuo Prezzo Menu (€)</label>
+                <input type="number" id="costActualPrice" value="10.00" min="0.5" step="0.5" class="vintage-input w-full rounded px-3 py-2 text-base">
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-brass-dark/25">
+              <div class="flex items-center justify-between mb-1">
+                <label for="costTargetSlider" class="text-xs font-display font-bold uppercase text-ink" data-i18n="t2TargetFcLabel">Food Cost Target Desiderato</label>
+                <span id="costTargetBadge" class="px-2.5 py-0.5 rounded bg-ink text-parchment-light text-xs font-bold">20%</span>
+              </div>
+              <input type="range" id="costTargetSlider" min="10" max="40" step="1" value="20" class="w-full cursor-pointer">
+              <div class="flex justify-between text-[11px] text-ink-muted font-semibold mt-1">
+                <span>10% (Alto margine)</span>
+                <span>20% (Standard Cocktail Bar)</span>
+                <span>35%+ (Basso margine)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schede Risultato Pricing -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="vintage-subcard rounded-lg p-5 space-y-4 border-2 border-ink">
+            <div class="ornament-divider font-display text-xs font-bold uppercase tracking-widest" data-i18n="t2SummaryTitle">
+              Bilancio del Bicchiere
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-parchment rounded-lg p-3 border border-brass-dark/40">
+                <span class="block text-[11px] uppercase font-bold text-ink-muted" data-i18n="t2CardProdCost">Costo Produzione</span>
+                <span id="outProdCost" class="text-2xl font-extrabold text-ink">€ 1.85</span>
+              </div>
+
+              <div class="bg-parchment rounded-lg p-3 border border-brass-dark/40">
+                <span class="block text-[11px] uppercase font-bold text-ink-muted" data-i18n="t2CardRecPrice">Prezzo Consigliato</span>
+                <span id="outRecPrice" class="text-2xl font-extrabold text-brass-deep">€ 10.20</span>
+              </div>
+
+              <div class="bg-parchment rounded-lg p-3 border border-brass-dark/40">
+                <span class="block text-[11px] uppercase font-bold text-ink-muted" data-i18n="t2CardNetProfit">Guadagno Netto</span>
+                <span id="outNetProfit" class="text-2xl font-extrabold text-sage">€ 7.24</span>
+              </div>
+
+              <div class="bg-parchment rounded-lg p-3 border border-brass-dark/40">
+                <span class="block text-[11px] uppercase font-bold text-ink-muted" data-i18n="t2CardActualFc">Food Cost Reale</span>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span id="outActualFc" class="text-2xl font-extrabold text-ink">20.4%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Indicatore Semaforo -->
+            <div id="fcTrafficLight" class="p-3 rounded-lg border text-sm font-bold flex items-center justify-between">
+              <span id="fcStatusText">● Ottimo equilibrio sul menu</span>
+              <span id="fcVatNote" class="text-xs font-normal">IVA inclusa</span>
+            </div>
+
+            <!-- Dettaglio voci -->
+            <div id="costBreakdownLines" class="text-sm divide-y divide-brass-dark/20 max-h-44 overflow-y-auto">
+              <!-- Popolato da JS -->
+            </div>
+
+            <button type="button" id="btnCopyCostSheet" class="w-full py-2.5 rounded text-xs font-bold brass-btn cursor-pointer" data-i18n="t2CopyCostBtn">
+              📋 Copia Scheda Costi Drink
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: SCIROPPI, BRIX & ACIDIFICAZIONE                              -->
+    <!-- =================================================================== -->
+    <section id="panel-syrup" class="tab-panel hidden vintage-frame rounded-xl p-4 sm:p-7 space-y-6">
+      <div class="border-b border-brass-dark/40 pb-4">
+        <span class="text-xs font-display uppercase tracking-widest text-brass-deep font-bold">Capitolo III</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="t3Heading">Laboratorio Sciroppi, Brix & Acidificazione Succhi</h2>
+        <p class="text-sm sm:text-base text-ink-soft" data-i18n="t3Sub">Dosi al grammo per preparazioni homemade e bilanciamento acido degli agrumi secondo la tecnica moderna.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- SOTTO-CALCOLATORE A: SCIROPPI & OLEO-SACCHARUM -->
+        <div class="vintage-subcard rounded-lg p-5 space-y-4">
+          <div class="ornament-divider font-display text-xs font-bold uppercase tracking-widest" data-i18n="t3SubA">
+            A. Sciroppi & Oleo-Saccharum
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t3PrepTypeLabel">Tipo di Preparazione</label>
+              <select id="syrupType" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+                <option value="simple11" selected>Sciroppo Semplice 1:1 (50° Brix)</option>
+                <option value="rich21">Rich Syrup 2:1 (66° Brix - Alta conservazione)</option>
+                <option value="honey31">Sciroppo di Miele 3:1 (Miele : Acqua calda)</option>
+                <option value="oleo">Oleo-Saccharum (Scorze Agrumi + Zucchero)</option>
+                <option value="cordial">Cordiale Agrumi Classico (Succo + Zucchero + Scorze)</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="syrupBaseWeightLabel" class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t3BaseWeightLabel">Peso Ingrediente Base (grammi)</label>
+              <input type="number" id="syrupBaseWeight" value="500" min="10" step="10" class="vintage-input w-full rounded px-3 py-2 text-lg">
+            </div>
+          </div>
+
+          <!-- Risultato Sciroppo -->
+          <div id="syrupResultBox" class="bg-parchment rounded-lg p-4 border border-brass-dark/50 space-y-2.5">
+            <!-- Popolato da JS -->
+          </div>
+
+          <button type="button" id="btnCopySyrup" class="w-full py-2.5 rounded text-xs font-bold brass-btn cursor-pointer" data-i18n="t3CopySyrupBtn">
+            📋 Copia Ricetta Sciroppo
+          </button>
+        </div>
+
+        <!-- SOTTO-CALCOLATORE B: ACIDIFICAZIONE SUCCHI (STILE LIQUID INTELLIGENCE) -->
+        <div class="vintage-subcard rounded-lg p-5 space-y-4">
+          <div class="ornament-divider font-display text-xs font-bold uppercase tracking-widest" data-i18n="t3SubB">
+            B. Acidificazione Succhi (Calibrazione Lime 6%)
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t3JuiceSourceLabel">Succo di Partenza</label>
+              <select id="acidJuicePreset" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+                <option value="orange" selected>Succo d'Arancia Fresco (~0.8% acidità naturale)</option>
+                <option value="pineapple">Succo d'Ananas (~0.9% acidità naturale)</option>
+                <option value="grapefruit">Succo di Pompelmo Rosa (~1.5% acidità naturale)</option>
+                <option value="apple">Succo di Mela / Pera (~0.5% acidità naturale)</option>
+                <option value="custom">Succo Personalizzato (% acidità manuale)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t3JuiceMlLabel">Volume Succo (ml)</label>
+                <input type="number" id="acidJuiceMl" value="500" min="50" step="50" class="vintage-input w-full rounded px-3 py-2 text-base">
+              </div>
+
+              <div>
+                <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t3TargetAcidLabel">Acidità Target (%)</label>
+                <select id="acidTargetLevel" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+                  <option value="6.0" selected>6.0% (Standard Lime / Limone)</option>
+                  <option value="5.0">5.0% (Acidità Morbida)</option>
+                  <option value="6.5">6.5% (Extra Agrumato)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="customAcidRow" class="hidden">
+              <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t3StartAcidLabel">Acidità Naturale di Partenza (%)</label>
+              <input type="number" id="acidStartManual" value="0.8" min="0" max="5.9" step="0.1" class="vintage-input w-full rounded px-3 py-1.5 text-base">
+            </div>
+          </div>
+
+          <!-- Output Acido Citrico & Malico -->
+          <div id="acidResultBox" class="bg-parchment rounded-lg p-4 border border-brass-dark/50 space-y-2.5">
+            <!-- Popolato da JS -->
+          </div>
+
+          <button type="button" id="btnCopyAcid" class="w-full py-2.5 rounded text-xs font-bold brass-btn cursor-pointer" data-i18n="t3CopyAcidBtn">
+            📋 Copia Formula Acidificazione
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: CONVERTITORE UNITÀ & ABV FINALE                              -->
+    <!-- =================================================================== -->
+    <section id="panel-abv" class="tab-panel hidden vintage-frame rounded-xl p-4 sm:p-7 space-y-6">
+      <div class="border-b border-brass-dark/40 pb-4">
+        <span class="text-xs font-display uppercase tracking-widest text-brass-deep font-bold">Capitolo IV</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="t4Heading">Convertitore Storico da Banco & Gradazione ABV Reale</h2>
+        <p class="text-sm sm:text-base text-ink-soft" data-i18n="t4Sub">Conversione istantanea tra once, dash, barspoon e millilitri, più calcolo dell'alcol reale servito nel bicchiere.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- SOTTO-CALCOLATORE A: CONVERTITORE RAPIDO -->
+        <div class="lg:col-span-5 vintage-subcard rounded-lg p-5 space-y-4">
+          <div class="ornament-divider font-display text-xs font-bold uppercase tracking-widest" data-i18n="t4SubA">
+            A. Convertitore Rapido Misure
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="colQty">Quantità</label>
+              <input type="number" id="convInputVal" value="1.5" min="0" step="0.25" class="vintage-input w-full rounded px-3 py-2 text-lg">
+            </div>
+            <div>
+              <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="colUnit">Unità</label>
+              <select id="convInputUnit" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+                <option value="oz" selected>oz US (29.57 ml)</option>
+                <option value="ml">Millilitri (ml)</option>
+                <option value="cl">Centilitri (cl)</option>
+                <option value="dash">Dash (0.9 ml)</option>
+                <option value="bsp">Barspoon (5 ml)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Griglia Equivalenze Simultanee -->
+          <div id="convResultsGrid" class="space-y-2 pt-1">
+            <!-- Popolato da JS -->
+          </div>
+        </div>
+
+        <!-- SOTTO-CALCOLATORE B: CALCOLATORE ABV REALE -->
+        <div class="lg:col-span-7 vintage-subcard rounded-lg p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-xs font-bold uppercase tracking-widest text-brass-deep" data-i18n="t4SubB">B. Calcolatore ABV % Reale nel Bicchiere</span>
+            <button type="button" id="btnAddAbvRow" class="px-3 py-1 rounded text-xs font-bold brass-btn cursor-pointer" data-i18n="addIngBtn">+ Aggiungi Ingrediente</button>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2 text-[11px] font-display font-bold uppercase text-ink-muted border-b border-brass-dark/25 pb-1">
+            <div class="col-span-5" data-i18n="colIngredient">Ingrediente</div>
+            <div class="col-span-3">Dose (ml)</div>
+            <div class="col-span-3">ABV (%)</div>
+            <div class="col-span-1 text-center">✕</div>
+          </div>
+
+          <div id="abvIngredientsList" class="space-y-2">
+            <!-- Popolato da JS -->
+          </div>
+
+          <div class="pt-2 border-t border-brass-dark/25">
+            <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t4IceDilutionLabel">Tecnica & Diluizione Ghiaccio</label>
+            <select id="abvDilutionSelect" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+              <option value="0">0% — Liscio / Neat (Nessuna diluizione)</option>
+              <option value="18" selected>18% — Mescolato / Stirred (es. Manhattan, Negroni)</option>
+              <option value="25">25% — Shakerato / Shaken (es. Daiquiri, Margarita)</option>
+              <option value="30">30% — On the Rocks / Highball con molto ghiaccio</option>
+            </select>
+          </div>
+
+          <!-- Risultati ABV -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-center">
+            <div class="bg-parchment rounded p-2.5 border border-brass-dark/40">
+              <span class="block text-[10px] uppercase font-bold text-ink-muted" data-i18n="t4PreVol">Vol. Pre-Ghiaccio</span>
+              <span id="abvPreVol" class="text-base sm:text-lg font-extrabold text-ink">90 ml</span>
+            </div>
+            <div class="bg-parchment rounded p-2.5 border border-brass-dark/40">
+              <span class="block text-[10px] uppercase font-bold text-ink-muted" data-i18n="t4PostVol">Vol. Servito</span>
+              <span id="abvPostVol" class="text-base sm:text-lg font-extrabold text-ink">106.2 ml</span>
+            </div>
+            <div class="bg-parchment rounded p-2.5 border border-brass-dark/40">
+              <span class="block text-[10px] uppercase font-bold text-ink-muted" data-i18n="t4PureAlc">Alcol Puro</span>
+              <span id="abvPureGrams" class="text-base sm:text-lg font-extrabold text-ink">21.3 g</span>
+            </div>
+            <div class="bg-ink text-parchment-light rounded p-2.5 border border-brass">
+              <span class="block text-[10px] uppercase font-bold text-brass-light" data-i18n="t4FinalAbv">ABV Reale</span>
+              <span id="abvFinalPercent" class="text-lg sm:text-xl font-extrabold text-brass-light">25.4%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: GENERATORE "SVUOTA-BOTTIGLIERA" (ANTI-SPRECO)                -->
+    <!-- =================================================================== -->
+    <section id="panel-leftover" class="tab-panel hidden vintage-frame rounded-xl p-4 sm:p-7 space-y-6">
+      <div class="border-b border-brass-dark/40 pb-4">
+        <span class="text-xs font-display uppercase tracking-widest text-brass-deep font-bold">Capitolo V</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="t5Heading">Generatore "Svuota-Bottigliera" (Bilanciamento Anti-Spreco)</h2>
+        <p class="text-sm sm:text-base text-ink-soft" data-i18n="t5Sub">Seleziona gli ingredienti che hai fermi sul banco: il Professore costruirà 4 ricette bilanciate pronte da mettere in carta o come fuori-menu.</p>
+      </div>
+
+      <!-- Selettori 4 Famiglie -->
+      <div class="vintage-subcard rounded-lg p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t5BaseLabel">1. Base Alcolica</label>
+          <select id="loBase" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+            <option value="Gin">Gin (London Dry / Botanical)</option>
+            <option value="Rum Chiaro">Rum Chiaro / Agricole</option>
+            <option value="Rum Scuro">Rum Scuro / Invecchiato</option>
+            <option value="Tequila Blanco">Tequila Blanco / Reposado</option>
+            <option value="Mezcal">Mezcal Espadín</option>
+            <option value="Bourbon / Rye">Bourbon / Rye Whiskey</option>
+            <option value="Vodka">Vodka</option>
+            <option value="Brandy / Cognac">Brandy / Cognac</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t5ModLabel">2. Modificatore / Liquore</label>
+          <select id="loModifier" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+            <option value="Vermouth Rosso">Vermouth Rosso / Torino</option>
+            <option value="Vermouth Dry">Vermouth Extra Dry</option>
+            <option value="Triple Sec / Cointreau">Triple Sec / Cointreau</option>
+            <option value="Amaro / Bitter">Amaro Italiano / Bitter</option>
+            <option value="Maraschino">Liquore al Maraschino</option>
+            <option value="Liquore Erbe / Fiori">Liquore alle Erbe / Sambuco</option>
+            <option value="Nessuno">(Nessun modificatore)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t5AcidLabel">3. Parte Acida / Succo</label>
+          <select id="loAcid" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+            <option value="Succo di Lime">Succo di Lime Fresco</option>
+            <option value="Succo di Limone">Succo di Limone Fresco</option>
+            <option value="Succo di Pompelmo Rosa">Succo di Pompelmo Rosa</option>
+            <option value="Succo d'Ananas">Succo d'Ananas</option>
+            <option value="Succo d'Arancia">Succo d'Arancia</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold uppercase text-ink mb-1" data-i18n="t5SweetLabel">4. Parte Dolce / Sciroppo</label>
+          <select id="loSweet" class="vintage-input w-full rounded px-3 py-2 text-base cursor-pointer">
+            <option value="Sciroppo Semplice 1:1">Sciroppo Semplice 1:1</option>
+            <option value="Sciroppo di Miele">Sciroppo di Miele</option>
+            <option value="Sciroppo d'Agave">Sciroppo d'Agave</option>
+            <option value="Orzata (Mandorla)">Orzata (Mandorla)</option>
+            <option value="Granatina Artigianale">Granatina Artigianale</option>
+          </select>
+        </div>
+
+        <!-- Campo Extra Opzionale -->
+        <div class="sm:col-span-2 lg:col-span-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-brass-dark/25">
+          <input type="text" id="loCustomNote" placeholder="Ingrediente extra o spezia sul banco (es. basilico, zenzero, peperoncino, Angostura)..." class="vintage-input flex-grow rounded px-3 py-2 text-sm">
+          <button type="button" id="btnGenerateLeftover" class="px-5 py-2.5 rounded text-xs font-display font-bold uppercase tracking-wider brass-btn cursor-pointer shrink-0" data-i18n="t5GenBtn">
+            ⚗️ Formula 4 Drink Bilanciati
+          </button>
+        </div>
+      </div>
+
+      <!-- Griglia 4 Proposte Bilanciate -->
+      <div id="leftoverCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: ARCHIVIO COMPLETO 102 COCKTAIL IBA + SIGNATURE SALVATI        -->
+    <!-- =================================================================== -->
+    <section id="panel-iba" class="tab-panel hidden vintage-frame rounded-xl p-4 sm:p-7 space-y-6">
+      <div class="border-b border-brass-dark/40 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-display uppercase tracking-widest text-brass-deep font-bold">Capitolo VI • Codex Officialis</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="t6Heading">Archivio Completo dei 102 Cocktail IBA & Signature</h2>
+          <p class="text-sm sm:text-base text-ink-soft" data-i18n="t6Sub">Ricette complete con ingredienti e dosi in ml, moltiplicatore rapido (1x–5x), invio diretto a Pre-Batch/Food Cost e ricette Signature personali.</p>
+        </div>
+
+        <button type="button" id="btnNewSignatureFromTab" class="px-4 py-2.5 rounded text-xs font-display font-bold uppercase tracking-wider brass-btn cursor-pointer shrink-0 flex items-center gap-1.5">
+          <span>⚗️</span>
+          <span data-i18n="signatureBtn">Cocktail Signature</span>
+        </button>
+      </div>
+
+      <!-- Barra Ricerca, Filtro Sezione e Moltiplicatore Dosi -->
+      <div class="vintage-subcard rounded-lg p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-5">
+          <label for="ibaSearchInput" class="block text-[10px] font-display font-bold uppercase text-ink-muted mb-1" data-i18n="t6SearchLabel">Ricerca per nome o ingrediente</label>
+          <input type="text" id="ibaSearchInput" placeholder="Es. Negroni, Mezcal, Chartreuse, Lime..." class="vintage-input w-full rounded px-3 py-2 text-sm">
+        </div>
+
+        <div class="md:col-span-4">
+          <label for="ibaCategoryFilter" class="block text-[10px] font-display font-bold uppercase text-ink-muted mb-1" data-i18n="t6CatLabel">Sezione / Collezione</label>
+          <select id="ibaCategoryFilter" class="vintage-input w-full rounded px-3 py-2 text-sm cursor-pointer">
+            <option value="all" data-i18n="catAll">Tutti (102 IBA + Signature)</option>
+            <option value="signature">✦ I Miei Cocktail Signature</option>
+            <option value="unforgettables">The Unforgettables (34)</option>
+            <option value="contemporary">Contemporary Classics (34)</option>
+            <option value="newera">New Era Drinks (34)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <span class="block text-[10px] font-display font-bold uppercase text-ink-muted mb-1" data-i18n="t6MultLabel">Moltiplicatore Dosi</span>
+          <div class="grid grid-cols-4 gap-1" id="ibaMultiplierGroup">
+            <button type="button" data-mult="1" class="mult-btn py-2 rounded text-xs font-bold border border-ink bg-ink text-parchment-light cursor-pointer">1x</button>
+            <button type="button" data-mult="2" class="mult-btn py-2 rounded text-xs font-bold border border-ink bg-parchment hover:bg-parchment-dark text-ink cursor-pointer">2x</button>
+            <button type="button" data-mult="3" class="mult-btn py-2 rounded text-xs font-bold border border-ink bg-parchment hover:bg-parchment-dark text-ink cursor-pointer">3x</button>
+            <button type="button" data-mult="5" class="mult-btn py-2 rounded text-xs font-bold border border-ink bg-parchment hover:bg-parchment-dark text-ink cursor-pointer">5x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contatore Risultati -->
+      <div class="flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-ink-soft">
+        <span id="ibaResultsCount">102 Cocktail IBA Disponibili</span>
+        <span id="ibaActiveMultBadge" class="text-brass-deep">Scala: 1x (Singolo Drink)</span>
+      </div>
+
+      <!-- Griglia Card Cocktail -->
+      <div id="ibaCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Popolato dinamicamente da JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER UFFICIALE DIGITAL CREATOR LAB -->
+  <footer class="border-t-2 border-ink bg-parchment mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8 space-y-5">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-left">
+          <p class="font-display font-bold text-base tracking-[0.18em] uppercase text-ink">DIGITAL CREATOR LAB</p>
+          <p class="text-sm text-ink-soft mt-0.5" data-i18n="footerTagline">
+            Strumenti digitali gratuiti, AI e risorse pratiche per creator e professionisti del bancone.
+          </p>
+        </div>
+
+        <button type="button" id="btnDownloadFooter" class="px-4 py-2.5 rounded text-xs font-bold brass-btn flex items-center gap-2 cursor-pointer">
+          <span>✒️</span>
+          <span data-i18n="downloadHtmlBtn">Scarica HTML (Self-Hosted)</span>
+        </button>
+      </div>
+
+      <!-- Canali Ufficiali -->
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-2 border-t border-brass-dark/30">
+        <a href="https://lnk.bio/digitalcreatorlab" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-ink text-parchment-light text-xs font-bold hover:bg-ink-soft transition">
+          🌐 Hub Link
+        </a>
+        <a href="https://youtube.com/@digitalcreatorlabIT" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-parchment-light border border-ink/40 text-ink text-xs font-semibold hover:bg-parchment-dark transition">
+          ▶️ YouTube
+        </a>
+        <a href="https://www.tiktok.com/@digital_creatorlab" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-parchment-light border border-ink/40 text-ink text-xs font-semibold hover:bg-parchment-dark transition">
+          🎵 TikTok
+        </a>
+        <a href="https://www.facebook.com/DigitalCreatorLabIT/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-parchment-light border border-ink/40 text-ink text-xs font-semibold hover:bg-parchment-dark transition">
+          📘 Facebook
+        </a>
+        <a href="https://x.com/v81978" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-parchment-light border border-ink/40 text-ink text-xs font-semibold hover:bg-parchment-dark transition">
+          ✖️ X (Twitter)
+        </a>
+      </div>
+
+      <div class="text-center md:text-left text-xs text-ink-muted">
+        © 2026 Digital Creator Lab • Edizione 1862 per il Banco • 100% Client-Side.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE GUIDA RAPIDA -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+    <div class="vintage-frame rounded-xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-brass-dark/40 pb-3">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-ink" data-i18n="modalTitle">
+          📜 Manuale Rapido dei 5 Strumenti da Banco
+        </h3>
+        <button type="button" id="btnCloseGuide" class="w-8 h-8 rounded bg-ink text-parchment-light font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div id="modalBodyContent" class="space-y-3 text-sm text-ink leading-relaxed">
+        <!-- Contenuto popolato via JS -->
+      </div>
+
+      <button type="button" id="btnCloseGuideBottom" class="w-full py-2.5 rounded text-xs font-display font-bold uppercase tracking-wider brass-btn cursor-pointer" data-i18n="modalGotIt">
+        Torna al Banco
+      </button>
+    </div>
+  </div>
+
+  <!-- MODALE / PANNELLO COCKTAIL SIGNATURE PERSONALIZZABILE -->
+  <div id="signatureModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
+    <div class="vintage-frame rounded-xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 space-y-6">
+      <div class="flex items-start justify-between gap-3 border-b border-brass-dark/40 pb-3">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-brass-deep">Laboratorio Ricette Personali</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="sigModalTitle">
+            ⚗️ Cocktail Signature — Personalizza la Tua Ricetta
+          </h3>
+        </div>
+        <button type="button" id="btnCloseSignature" class="w-8 h-8 rounded bg-ink text-parchment-light font-bold flex items-center justify-center cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Colonna Sinistra: Form Personalizzazione Ricetta -->
+        <form id="signatureForm" class="lg:col-span-7 space-y-4">
+          <input type="hidden" id="sigEditId" value="">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sigName" class="block text-xs font-display font-bold uppercase text-ink mb-1">Nome Cocktail Signature *</label>
+              <input type="text" id="sigName" required placeholder="Es. Fumée d'Or 1862" class="vintage-input w-full rounded px-3 py-2 text-base">
+            </div>
+            <div>
+              <label for="sigBaseSpirit" class="block text-xs font-display font-bold uppercase text-ink mb-1">Base Principale / Famiglia</label>
+              <input type="text" id="sigBaseSpirit" placeholder="Es. Mezcal & Cognac / Sour Twist" class="vintage-input w-full rounded px-3 py-2 text-base">
+            </div>
+          </div>
+
+          <!-- Voci / Ingredienti Dinamici con Categoria, Dose (ml) e Costo Bottiglia Opzionale -->
+          <div class="vintage-subcard rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-ink">Voci della Ricetta (Ingredienti & Dosi in ml)</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" id="btnAddSigIng" class="px-2.5 py-1 rounded text-xs font-bold brass-btn cursor-pointer">+ Aggiungi Voce</button>
+                <button type="button" id="btnAddSigGarnish" class="px-2.5 py-1 rounded text-xs font-bold ink-btn cursor-pointer">+ Garnish / Dash</button>
+              </div>
+            </div>
+
+            <div class="hidden sm:grid grid-cols-12 gap-2 text-[10px] font-display font-bold uppercase text-ink-muted border-b border-brass-dark/25 pb-1">
+              <div class="col-span-5">Ingrediente / Voce</div>
+              <div class="col-span-3">Ruolo / Categoria</div>
+              <div class="col-span-2">Dose (ml)</div>
+              <div class="col-span-1">Costo€</div>
+              <div class="col-span-1 text-center">✕</div>
+            </div>
+
+            <div id="sigIngredientsContainer" class="space-y-2">
+              <!-- Righe voci dinamiche -->
+            </div>
+          </div>
+
+          <!-- Tecnica, Bicchiere, Guarnizione, Prezzo Menu -->
+          <div class="vintage-subcard rounded-lg p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sigTechnique" class="block text-xs font-display font-bold uppercase text-ink mb-1">Tecnica di Preparazione</label>
+              <select id="sigTechnique" class="vintage-input w-full rounded px-3 py-2 text-sm cursor-pointer">
+                <option value="Stir & Strain (Mescolato con ghiaccio)">Stir & Strain (Mescolato)</option>
+                <option value="Shake & Fine Strain (Shakerato & Double Strain)">Shake & Fine Strain</option>
+                <option value="Build in Glass (Costruito diretto)">Build in Glass</option>
+                <option value="Swizzle con ghiaccio tritato">Swizzle (Ghiaccio tritato)</option>
+                <option value="Blend / Frozen">Blend / Frozen</option>
+                <option value="Smoking / Fat-Wash + Stir">Smoking / Fat-Wash + Stir</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sigGlass" class="block text-xs font-display font-bold uppercase text-ink mb-1">Bicchiere / Servizio</label>
+              <input type="text" id="sigGlass" placeholder="Es. Coppa Nick & Nora, Tumbler Basso" class="vintage-input w-full rounded px-3 py-2 text-sm">
+            </div>
+
+            <div>
+              <label for="sigGarnish" class="block text-xs font-display font-bold uppercase text-ink mb-1">Guarnizione / Garnish</label>
+              <input type="text" id="sigGarnish" placeholder="Es. Scorza d'arancia fiammeggiata, sale affumicato" class="vintage-input w-full rounded px-3 py-2 text-sm">
+            </div>
+
+            <div>
+              <label for="sigMenuPrice" class="block text-xs font-display font-bold uppercase text-ink mb-1">Prezzo Carta Desiderato (€)</label>
+              <input type="number" id="sigMenuPrice" value="12.00" min="0" step="0.5" class="vintage-input w-full rounded px-3 py-2 text-sm">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="sigNotes" class="block text-xs font-display font-bold uppercase text-ink mb-1">Note di Servizio / Ispirazione / Bilanciamento</label>
+              <textarea id="sigNotes" rows="2" placeholder="Note su diluizione, grado di dolcezza/acidità, storia o preparazione anticipata..." class="vintage-input w-full rounded px-3 py-2 text-sm"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex gap-2">
+              <button type="submit" class="px-5 py-2.5 rounded text-xs font-display font-bold uppercase tracking-wider brass-btn cursor-pointer">
+                💾 Salva Cocktail Signature
+              </button>
+              <button type="button" id="btnResetSigForm" class="px-3.5 py-2.5 rounded text-xs font-bold ink-btn cursor-pointer">
+                Nuova Scheda
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Colonna Destra: Anteprima Live + Lista Signature Salvati -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="vintage-subcard rounded-lg p-4 space-y-3 border-2 border-ink">
+            <div class="ornament-divider font-display text-[11px] font-bold uppercase tracking-widest">
+              Anteprima Scheda Signature
+            </div>
+            <div id="sigLivePreview" class="bg-parchment rounded p-3.5 border border-brass-dark/40 text-sm space-y-2">
+              <!-- Aggiornato in tempo reale -->
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" id="btnSendSigToBatch" class="py-2 px-2.5 rounded text-xs font-bold ink-btn cursor-pointer">
+                🍾 Invia a Pre-Batch
+              </button>
+              <button type="button" id="btnCopySigRecipe" class="py-2 px-2.5 rounded text-xs font-bold brass-btn cursor-pointer">
+                📋 Copia Ricetta
+              </button>
+            </div>
+          </div>
+
+          <div class="vintage-subcard rounded-lg p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-ink">Signature Salvati (<span id="sigSavedCount">0</span>)</span>
+            </div>
+            <div id="sigSavedList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+              <!-- Lista salvati in localStorage -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICA -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-ink text-parchment-light border-2 border-brass px-4 py-3 rounded-lg shadow-xl flex items-center gap-2.5 text-sm font-bold">
+      <span id="toastIcon">✒️</span>
+      <span id="toastMsg">Copiato negli appunti!</span>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    (function () {
+      const state = {
+        lang: 'it',
+        activeTab: 'batch',
+        ibaMultiplier: 1,
+        signatures: []
+      };
+
+      const SIGNATURE_STORAGE_KEY = 'jtb_1862_signature_cocktails_v1';
+
+      // =================================================================
+      // CATALOGO COMPLETO DEI 102 COCKTAIL IBA (DA "102 COCKTAILS IBA.txt")
+      // =================================================================
+      const IBA_COCKTAILS = [
+        // --- THE UNFORGETTABLES (34) ---
+        { id: 1, name: 'Alexander', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Noce moscata grattugiata', spec: [{ ing: 'Cognac', ml: 30 }, { ing: 'Crema di Cacao Scura', ml: 30 }, { ing: 'Panna Fresca Liquida', ml: 30 }] },
+        { id: 2, name: 'Americano', cat: 'unforgettables', glass: 'Tumbler Alto (Highball)', tech: 'Build con ghiaccio', garnish: 'Mezza fetta d\'arancia e scorza di limone', spec: [{ ing: 'Bitter Campari', ml: 30 }, { ing: 'Vermouth Rosso', ml: 30 }, { ing: 'Soda / Acqua Gassata', ml: 30 }] },
+        { id: 3, name: 'Angel Face', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Nessuna o scorza d\'arancia', spec: [{ ing: 'Gin', ml: 30 }, { ing: 'Apricot Brandy', ml: 30 }, { ing: 'Calvados', ml: 30 }] },
+        { id: 4, name: 'Aviation', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Ciliegia al maraschino', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Liquore al Maraschino', ml: 15 }, { ing: 'Succo di Limone Fresco', ml: 15 }, { ing: 'Crema di Violette', ml: 1 }] },
+        { id: 5, name: 'Between the Sheets', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Scorza di limone o arancia', spec: [{ ing: 'Rum Bianco', ml: 30 }, { ing: 'Cognac', ml: 30 }, { ing: 'Triple Sec', ml: 30 }, { ing: 'Succo di Limone Fresco', ml: 20 }] },
+        { id: 6, name: 'Boulevardier', cat: 'unforgettables', glass: 'Coppa Cocktail o Old Fashioned', tech: 'Stir & Strain', garnish: 'Scorza d\'arancia', spec: [{ ing: 'Bourbon o Rye Whiskey', ml: 45 }, { ing: 'Bitter Campari', ml: 30 }, { ing: 'Vermouth Rosso', ml: 30 }] },
+        { id: 7, name: 'Brandy Crusta', cat: 'unforgettables', glass: 'Calice da Vino / Coppa con crosta', tech: 'Stir & Strain', garnish: 'Bordo con zucchero, scorza di limone a spirale e menta', spec: [{ ing: 'Brandy / Cognac', ml: 52.5 }, { ing: 'Liquore al Maraschino', ml: 7.5 }, { ing: 'Curaçao', ml: 15 }, { ing: 'Succo di Limone Fresco', ml: 15 }, { ing: 'Sciroppo di Zucchero', ml: 5 }, { ing: 'Aromatic Bitters', ml: 2 }] },
+        { id: 8, name: 'Casino', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Ciliegia al maraschino e scorza di limone', spec: [{ ing: 'Old Tom Gin', ml: 40 }, { ing: 'Liquore al Maraschino', ml: 10 }, { ing: 'Succo di Limone Fresco', ml: 10 }, { ing: 'Orange Bitters', ml: 2 }] },
+        { id: 9, name: 'Clover Club', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Dry Shake + Shake & Double Strain', garnish: 'Lamponi freschi', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Sciroppo di Lampone', ml: 15 }, { ing: 'Succo di Limone Fresco', ml: 15 }, { ing: 'Albume / Aquafaba', ml: 15 }] },
+        { id: 10, name: 'Daiquiri', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Ruota o spicchio di lime', spec: [{ ing: 'Rum Bianco', ml: 60 }, { ing: 'Succo di Lime Fresco', ml: 20 }, { ing: 'Sciroppo di Zucchero 1:1', ml: 15 }] },
+        { id: 11, name: 'Dry Martini', cat: 'unforgettables', glass: 'Coppa Martini', tech: 'Stir & Strain', garnish: 'Oliva verde o twist di limone', spec: [{ ing: 'Gin', ml: 60 }, { ing: 'Vermouth Extra Dry', ml: 10 }] },
+        { id: 12, name: 'Gin Fizz', cat: 'unforgettables', glass: 'Tumbler Alto (Highball)', tech: 'Shake (senza soda) + Top Soda', garnish: 'Fetta di limone', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Succo di Limone Fresco', ml: 30 }, { ing: 'Sciroppo di Zucchero 1:1', ml: 10 }, { ing: 'Soda / Acqua Gassata', ml: 80 }] },
+        { id: 13, name: 'Hanky Panky', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Stir & Strain', garnish: 'Scorza d\'arancia', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Vermouth Rosso', ml: 45 }, { ing: 'Fernet-Branca', ml: 7.5 }] },
+        { id: 14, name: 'John Collins', cat: 'unforgettables', glass: 'Tumbler Alto (Collins)', tech: 'Build o Shake + Top Soda', garnish: 'Fetta di limone e ciliegia', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Succo di Limone Fresco', ml: 30 }, { ing: 'Sciroppo di Zucchero 1:1', ml: 15 }, { ing: 'Soda / Acqua Gassata', ml: 60 }] },
+        { id: 15, name: 'Last Word', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Ciliegia al maraschino', spec: [{ ing: 'Gin', ml: 22.5 }, { ing: 'Chartreuse Verde', ml: 22.5 }, { ing: 'Liquore al Maraschino', ml: 22.5 }, { ing: 'Succo di Lime Fresco', ml: 22.5 }] },
+        { id: 16, name: 'Manhattan', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Stir & Strain', garnish: 'Ciliegia al maraschino', spec: [{ ing: 'Rye Whiskey', ml: 50 }, { ing: 'Vermouth Rosso', ml: 20 }, { ing: 'Angostura Bitters', ml: 1 }] },
+        { id: 17, name: 'Martinez', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Stir & Strain', garnish: 'Scorza di limone o arancia', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Vermouth Rosso', ml: 45 }, { ing: 'Liquore al Maraschino', ml: 7.5 }, { ing: 'Orange Bitters', ml: 2 }] },
+        { id: 18, name: 'Mary Pickford', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Ciliegia al maraschino', spec: [{ ing: 'Rum Bianco', ml: 45 }, { ing: 'Succo d\'Ananas Fresco', ml: 45 }, { ing: 'Liquore al Maraschino', ml: 7.5 }, { ing: 'Granatina', ml: 5 }] },
+        { id: 19, name: 'Monkey Gland', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Scorza d\'arancia', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Succo d\'Arancia Fresco', ml: 30 }, { ing: 'Assenzio', ml: 5 }, { ing: 'Granatina', ml: 5 }] },
+        { id: 20, name: 'Negroni', cat: 'unforgettables', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Stir & Strain su ghiaccio', garnish: 'Mezza fetta d\'arancia', spec: [{ ing: 'Gin', ml: 30 }, { ing: 'Vermouth Rosso', ml: 30 }, { ing: 'Bitter Campari', ml: 30 }] },
+        { id: 21, name: 'Old Fashioned', cat: 'unforgettables', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Stir nel bicchiere con ghiaccio', garnish: 'Scorza d\'arancia e ciliegia', spec: [{ ing: 'Bourbon o Rye Whiskey', ml: 45 }, { ing: 'Zolletta di Zucchero / Sciroppo', ml: 5 }, { ing: 'Angostura Bitters', ml: 3 }, { ing: 'Acqua', ml: 5 }] },
+        { id: 22, name: 'Paradise', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Scorza d\'arancia', spec: [{ ing: 'Gin', ml: 35 }, { ing: 'Apricot Brandy', ml: 20 }, { ing: 'Succo d\'Arancia Fresco', ml: 15 }] },
+        { id: 23, name: 'Planter’s Punch', cat: 'unforgettables', glass: 'Tumbler Alto o Hurricane', tech: 'Shake & Strain su ghiaccio', garnish: 'Fetta d\'arancia e ciliegia / menta', spec: [{ ing: 'Rum Giamaicano Scuro', ml: 45 }, { ing: 'Succo di Lime Fresco', ml: 20 }, { ing: 'Succo di Zucchero di Canna', ml: 30 }, { ing: 'Angostura Bitters', ml: 3 }] },
+        { id: 24, name: 'Porto Flip', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Noce moscata grattugiata', spec: [{ ing: 'Brandy', ml: 15 }, { ing: 'Porto Tawny / Ruby', ml: 45 }, { ing: 'Tuorlo d\'Uovo Fresco', ml: 10 }] },
+        { id: 25, name: 'Ramos Fizz', cat: 'unforgettables', glass: 'Tumbler Alto (Collins)', tech: 'Shake prolungato + Top Soda', garnish: 'Scorza d\'arancia o limone', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Succo di Lime', ml: 15 }, { ing: 'Succo di Limone', ml: 15 }, { ing: 'Sciroppo di Zucchero', ml: 30 }, { ing: 'Panna Fresca', ml: 60 }, { ing: 'Albume', ml: 30 }, { ing: 'Acqua di Fiori d\'Arancio', ml: 3 }, { ing: 'Soda', ml: 30 }] },
+        { id: 26, name: 'Remember the Maine', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Stir & Strain', garnish: 'Ciliegia al maraschino e scorza d\'arancia', spec: [{ ing: 'Rye Whiskey', ml: 60 }, { ing: 'Vermouth Rosso', ml: 22.5 }, { ing: 'Cherry Heering', ml: 15 }, { ing: 'Assenzio', ml: 5 }] },
+        { id: 27, name: 'Rusty Nail', cat: 'unforgettables', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Stir su ghiaccio', garnish: 'Scorza di limone', spec: [{ ing: 'Scotch Whisky', ml: 50 }, { ing: 'Drambuie', ml: 25 }] },
+        { id: 28, name: 'Sazerac', cat: 'unforgettables', glass: 'Tumbler Basso (lavato all\'assenzio)', tech: 'Stir & Strain', garnish: 'Scorza di limone espressa', spec: [{ ing: 'Rye Whiskey o Cognac', ml: 50 }, { ing: 'Assenzio', ml: 10 }, { ing: 'Zolletta di Zucchero', ml: 5 }, { ing: 'Peychaud\'s Bitters', ml: 3 }] },
+        { id: 29, name: 'Sidecar', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Scorza d\'arancia o limone', spec: [{ ing: 'Cognac', ml: 50 }, { ing: 'Liquore all\'Arancia (Triple Sec)', ml: 20 }, { ing: 'Succo di Limone Fresco', ml: 20 }] },
+        { id: 30, name: 'Stinger', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Stir & Strain', garnish: 'Nessuna o menta', spec: [{ ing: 'Brandy / Cognac', ml: 50 }, { ing: 'Crema di Menta Bianca', ml: 20 }] },
+        { id: 31, name: 'Tuxedo', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Stir & Strain', garnish: 'Ciliegia e scorza di limone', spec: [{ ing: 'Old Tom Gin', ml: 30 }, { ing: 'Vermouth Dry', ml: 30 }, { ing: 'Liquore al Maraschino', ml: 5 }, { ing: 'Assenzio', ml: 2 }, { ing: 'Orange Bitters', ml: 3 }] },
+        { id: 32, name: 'Vieux Carré', cat: 'unforgettables', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Stir & Strain su ghiaccio', garnish: 'Scorza d\'arancia e ciliegia', spec: [{ ing: 'Rye Whiskey', ml: 30 }, { ing: 'Cognac', ml: 30 }, { ing: 'Vermouth Rosso', ml: 30 }, { ing: 'Bénédictine', ml: 7.5 }, { ing: 'Peychaud\'s Bitters', ml: 2 }] },
+        { id: 33, name: 'Whiskey Sour', cat: 'unforgettables', glass: 'Tumbler Basso o Coppa', tech: 'Dry Shake + Shake & Strain', garnish: 'Mezza fetta d\'arancia e ciliegia', spec: [{ ing: 'Bourbon Whiskey', ml: 45 }, { ing: 'Succo di Limone Fresco', ml: 30 }, { ing: 'Sciroppo di Zucchero Liquido', ml: 15 }, { ing: 'Albume (opzionale)', ml: 20 }] },
+        { id: 34, name: 'White Lady', cat: 'unforgettables', glass: 'Coppa Cocktail', tech: 'Shake & Strain', garnish: 'Scorza di limone o arancia', spec: [{ ing: 'Gin', ml: 40 }, { ing: 'Triple Sec', ml: 30 }, { ing: 'Succo di Limone Fresco', ml: 20 }] },
+
+        // --- CONTEMPORARY CLASSICS (34) ---
+        { id: 35, name: 'Bellini', cat: 'contemporary', glass: 'Flûte', tech: 'Pour delicato e Stir', garnish: 'Fetta o purea di pesca bianca', spec: [{ ing: 'Prosecco', ml: 100 }, { ing: 'Purea di Pesca Bianca Fresca', ml: 50 }] },
+        { id: 36, name: 'Black Russian', cat: 'contemporary', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Build su ghiaccio e Stir', garnish: 'Nessuna', spec: [{ ing: 'Vodka', ml: 50 }, { ing: 'Liquore al Caffè', ml: 20 }] },
+        { id: 37, name: 'Bloody Mary', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Roll / Stir delicato con ghiaccio', garnish: 'Gambo di sedano e spicchio di limone', spec: [{ ing: 'Vodka', ml: 45 }, { ing: 'Succo di Pomodoro', ml: 90 }, { ing: 'Succo di Limone Fresco', ml: 15 }, { ing: 'Salsa Worcestershire', ml: 3 }, { ing: 'Tabasco', ml: 1 }, { ing: 'Sale / Pepe / Sedano', ml: 2 }] },
+        { id: 38, name: 'Caipirinha', cat: 'contemporary', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Muddle lime e zucchero + Shake/Stir', garnish: 'Spicchio di lime', spec: [{ ing: 'Cachaça', ml: 60 }, { ing: 'Lime Fresco a pezzi', ml: 30 }, { ing: 'Zucchero Bianco', ml: 15 }] },
+        { id: 39, name: 'Cardinale', cat: 'contemporary', glass: 'Coppa Cocktail', tech: 'Stir & Strain', garnish: 'Scorza di limone', spec: [{ ing: 'Gin', ml: 40 }, { ing: 'Vermouth Dry', ml: 20 }, { ing: 'Bitter Campari', ml: 10 }] },
+        { id: 40, name: 'Champagne Cocktail', cat: 'contemporary', glass: 'Flûte', tech: 'Build (zolletta + bitters + cognac + champagne)', garnish: 'Scorza d\'arancia e ciliegia', spec: [{ ing: 'Champagne Freddo', ml: 90 }, { ing: 'Cognac', ml: 10 }, { ing: 'Angostura Bitters', ml: 2 }, { ing: 'Zolletta di Zucchero', ml: 5 }] },
+        { id: 41, name: 'Corpse Reviver #2', cat: 'contemporary', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Scorza d\'arancia', spec: [{ ing: 'Gin', ml: 30 }, { ing: 'Liquore all\'Arancia (Cointreau)', ml: 30 }, { ing: 'Lillet Blanc / Kina Lillet', ml: 30 }, { ing: 'Succo di Limone Fresco', ml: 30 }, { ing: 'Assenzio', ml: 2 }] },
+        { id: 42, name: 'Cosmopolitan', cat: 'contemporary', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Scorza di lime fiammeggiata', spec: [{ ing: 'Vodka Citron', ml: 40 }, { ing: 'Cointreau', ml: 15 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Succo di Mirtillo Rosso (Cranberry)', ml: 30 }] },
+        { id: 43, name: 'Cuba Libre', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio', garnish: 'Spicchio di lime', spec: [{ ing: 'Rum Bianco', ml: 50 }, { ing: 'Cola', ml: 120 }, { ing: 'Succo di Lime Fresco', ml: 10 }] },
+        { id: 44, name: 'French 75', cat: 'contemporary', glass: 'Flûte', tech: 'Shake (base/limone/sciroppo) + Top Champagne', garnish: 'Scorza di limone a spirale', spec: [{ ing: 'Gin', ml: 30 }, { ing: 'Succo di Limone Fresco', ml: 15 }, { ing: 'Sciroppo di Zucchero 1:1', ml: 15 }, { ing: 'Champagne', ml: 60 }] },
+        { id: 45, name: 'French Connection', cat: 'contemporary', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Stir su ghiaccio', garnish: 'Nessuna', spec: [{ ing: 'Cognac', ml: 35 }, { ing: 'Amaretto', ml: 35 }] },
+        { id: 46, name: 'Garibaldi', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio e Stir', garnish: 'Mezza fetta d\'arancia', spec: [{ ing: 'Bitter Campari', ml: 45 }, { ing: 'Succo d\'Arancia Fresco Spremuto', ml: 120 }] },
+        { id: 47, name: 'Grasshopper', cat: 'contemporary', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Foglia di menta o cioccolato', spec: [{ ing: 'Crema di Menta Verde', ml: 20 }, { ing: 'Crema di Cacao Bianca', ml: 20 }, { ing: 'Panna Fresca Liquida', ml: 20 }] },
+        { id: 48, name: 'Hemingway Special', cat: 'contemporary', glass: 'Coppa Cocktail o Doppio Martini', tech: 'Shake & Strain', garnish: 'Scorza o fetta di pompelmo', spec: [{ ing: 'Rum Bianco', ml: 60 }, { ing: 'Succo di Pompelmo Fresco', ml: 40 }, { ing: 'Liquore al Maraschino', ml: 15 }, { ing: 'Succo di Lime Fresco', ml: 15 }] },
+        { id: 49, name: 'Horse’s Neck', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio', garnish: 'Scorza di limone intera a spirale', spec: [{ ing: 'Brandy o Bourbon', ml: 40 }, { ing: 'Ginger Ale', ml: 120 }, { ing: 'Angostura Bitters', ml: 3 }] },
+        { id: 50, name: 'Irish Coffee', cat: 'contemporary', glass: 'Calice Irish Coffee preriscaldato', tech: 'Build con caffè caldo e panna montata', garnish: 'Noce moscata (opzionale)', spec: [{ ing: 'Irish Whiskey', ml: 50 }, { ing: 'Caffè Nero Caldo', ml: 120 }, { ing: 'Panna Fresca Semimontata', ml: 50 }, { ing: 'Zucchero di Canna', ml: 10 }] },
+        { id: 51, name: 'Kir', cat: 'contemporary', glass: 'Calice da Vino Bianco', tech: 'Build (prima crema, poi vino)', garnish: 'Nessuna', spec: [{ ing: 'Vino Bianco Secco (Aligoté)', ml: 90 }, { ing: 'Crème de Cassis', ml: 10 }] },
+        { id: 52, name: 'Long Island Iced Tea', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Shake/Build su ghiaccio + Top Cola', garnish: 'Spicchio di limone', spec: [{ ing: 'Vodka', ml: 15 }, { ing: 'Tequila Blanco', ml: 15 }, { ing: 'Rum Bianco', ml: 15 }, { ing: 'Gin', ml: 15 }, { ing: 'Triple Sec', ml: 15 }, { ing: 'Succo di Limone Fresco', ml: 25 }, { ing: 'Sciroppo di Zucchero', ml: 30 }, { ing: 'Cola', ml: 30 }] },
+        { id: 53, name: 'Mai Tai', cat: 'contemporary', glass: 'Tumbler Basso o Doppio Old Fashioned', tech: 'Shake & Strain su ghiaccio', garnish: 'Lime esausto, menta fresca e ananas', spec: [{ ing: 'Rum Bianco', ml: 30 }, { ing: 'Rum Scuro', ml: 30 }, { ing: 'Orange Curaçao', ml: 15 }, { ing: 'Sciroppo di Orzata', ml: 15 }, { ing: 'Succo di Lime Fresco', ml: 10 }] },
+        { id: 54, name: 'Margarita', cat: 'contemporary', glass: 'Coppa Margarita con bordo sale', tech: 'Shake & Strain', garnish: 'Spicchio di lime e sale sul bordo', spec: [{ ing: 'Tequila 100% Agave', ml: 50 }, { ing: 'Triple Sec', ml: 20 }, { ing: 'Succo di Lime Fresco', ml: 15 }] },
+        { id: 55, name: 'Mimosa', cat: 'contemporary', glass: 'Flûte', tech: 'Build delicato e Stir', garnish: 'Fetta o scorza d\'arancia', spec: [{ ing: 'Champagne Freddo', ml: 75 }, { ing: 'Succo d\'Arancia Fresco', ml: 75 }] },
+        { id: 56, name: 'Mint Julep', cat: 'contemporary', glass: 'Julep Cup o Tumbler con ghiaccio tritato', tech: 'Muddle menta delicato + Stir con ghiaccio tritato', garnish: 'Ciuffo abbondante di menta fresca', spec: [{ ing: 'Bourbon Whiskey', ml: 60 }, { ing: 'Foglie di Menta Fresca', ml: 12 }, { ing: 'Sciroppo di Zucchero 1:1', ml: 10 }] },
+        { id: 57, name: 'Mojito', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Muddle menta e lime + Stir + Top Soda', garnish: 'Rametto di menta e fetta di lime', spec: [{ ing: 'Rum Bianco Agricolo/Cubano', ml: 45 }, { ing: 'Succo di Lime Fresco', ml: 20 }, { ing: 'Foglie di Menta Fresca', ml: 10 }, { ing: 'Zucchero Bianco / Sciroppo', ml: 15 }, { ing: 'Soda / Acqua Gassata', ml: 60 }] },
+        { id: 58, name: 'Moscow Mule', cat: 'contemporary', glass: 'Mug di Rame o Tumbler Alto', tech: 'Build su ghiaccio e Stir', garnish: 'Fetta di lime', spec: [{ ing: 'Vodka', ml: 45 }, { ing: 'Ginger Beer', ml: 120 }, { ing: 'Succo di Lime Fresco', ml: 10 }] },
+        { id: 59, name: 'Negroni Sbagliato', cat: 'contemporary', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Stir su ghiaccio', garnish: 'Mezza fetta d\'arancia', spec: [{ ing: 'Vermouth Rosso', ml: 45 }, { ing: 'Bitter Campari', ml: 45 }, { ing: 'Spumante Brut / Prosecco', ml: 45 }] },
+        { id: 60, name: 'Piña Colada', cat: 'contemporary', glass: 'Calice Hurricane o Tumbler Alto', tech: 'Blend con ghiaccio o Shake energico', garnish: 'Fetta d\'ananas e ciliegia', spec: [{ ing: 'Rum Bianco', ml: 50 }, { ing: 'Crema di Cocco', ml: 30 }, { ing: 'Succo d\'Ananas Fresco', ml: 50 }] },
+        { id: 61, name: 'Pisco Sour', cat: 'contemporary', glass: 'Tumbler Basso o Coppa', tech: 'Dry Shake + Shake & Strain', garnish: '3 gocce di Amargo Chuncho / Angostura', spec: [{ ing: 'Pisco', ml: 60 }, { ing: 'Succo di Lime Fresco', ml: 30 }, { ing: 'Sciroppo di Zucchero Semplice', ml: 20 }, { ing: 'Albume d\'Uovo', ml: 15 }] },
+        { id: 62, name: 'Sea Breeze', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio e Stir', garnish: 'Spicchio di lime', spec: [{ ing: 'Vodka', ml: 40 }, { ing: 'Succo di Mirtillo Rosso (Cranberry)', ml: 120 }, { ing: 'Succo di Pompelmo', ml: 30 }] },
+        { id: 63, name: 'Sex on the Beach', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio e Stir', garnish: 'Fetta d\'arancia', spec: [{ ing: 'Vodka', ml: 40 }, { ing: 'Crema di Pesca (Peach Schnapps)', ml: 20 }, { ing: 'Succo d\'Arancia', ml: 40 }, { ing: 'Succo di Mirtillo Rosso', ml: 40 }] },
+        { id: 64, name: 'Singapore Sling', cat: 'contemporary', glass: 'Calice Hurricane', tech: 'Shake & Strain su ghiaccio', garnish: 'Fetta d\'ananas e ciliegia', spec: [{ ing: 'Gin', ml: 30 }, { ing: 'Cherry Brandy / Heering', ml: 15 }, { ing: 'Cointreau', ml: 7.5 }, { ing: 'Bénédictine D.O.M.', ml: 7.5 }, { ing: 'Succo d\'Ananas Fresco', ml: 120 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Granatina', ml: 10 }, { ing: 'Angostura Bitters', ml: 2 }] },
+        { id: 65, name: 'Tequila Sunrise', cat: 'contemporary', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio + Granatina sul fondo', garnish: 'Mezza fetta d\'arancia e ciliegia', spec: [{ ing: 'Tequila', ml: 45 }, { ing: 'Succo d\'Arancia Fresco', ml: 90 }, { ing: 'Granatina', ml: 15 }] },
+        { id: 66, name: 'Tommy’s Margarita', cat: 'contemporary', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Shake & Strain su ghiaccio', garnish: 'Spicchio di lime', spec: [{ ing: 'Tequila Reposado 100% Agave', ml: 45 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Sciroppo d\'Agave', ml: 30 }] },
+        { id: 67, name: 'Vesper', cat: 'contemporary', glass: 'Coppa Martini', tech: 'Shake & Double Strain', garnish: 'Scorza di limone', spec: [{ ing: 'Gin', ml: 45 }, { ing: 'Vodka', ml: 15 }, { ing: 'Lillet Blanc', ml: 7.5 }] },
+        { id: 68, name: 'Zombie', cat: 'contemporary', glass: 'Calice Hurricane o Tiki Mug', tech: 'Blend o Shake & Strain', garnish: 'Foglie di menta e ananas', spec: [{ ing: 'Rum Giamaicano Scuro', ml: 45 }, { ing: 'Rum Bianco', ml: 45 }, { ing: 'Rum Demerara 151 / Overproof', ml: 30 }, { ing: 'Succo di Lime Fresco', ml: 20 }, { ing: 'Sciroppo di Falernum', ml: 15 }, { ing: 'Sciroppo Donn\'s Mix / Cannella', ml: 15 }, { ing: 'Granatina', ml: 10 }, { ing: 'Assenzio', ml: 2 }, { ing: 'Angostura Bitters', ml: 2 }] },
+
+        // --- NEW ERA DRINKS & AGGIORNAMENTI IBA (34) ---
+        { id: 69, name: 'Aperol Spritz (o Spritz)', cat: 'newera', glass: 'Calice da Vino con ghiaccio', tech: 'Build delicato', garnish: 'Fetta d\'arancia', spec: [{ ing: 'Prosecco', ml: 90 }, { ing: 'Aperol', ml: 60 }, { ing: 'Soda / Acqua Gassata', ml: 30 }] },
+        { id: 70, name: 'B-52', cat: 'newera', glass: 'Shot Glass (Pousse-Café)', tech: 'Stratificazione (Layering) a cucchiaino', garnish: 'Nessuna', spec: [{ ing: 'Liquore al Caffè', ml: 20 }, { ing: 'Baileys Irish Cream', ml: 20 }, { ing: 'Triple Sec', ml: 20 }] },
+        { id: 71, name: 'Barracuda', cat: 'newera', glass: 'Coppa Cocktail o Calice', tech: 'Shake (base/succo/liquore) + Top Prosecco', garnish: 'Fetta d\'ananas e ciliegia', spec: [{ ing: 'Rum Dorato', ml: 45 }, { ing: 'Liquore Galliano', ml: 15 }, { ing: 'Succo d\'Ananas Fresco', ml: 60 }, { ing: 'Succo di Lime Fresco', ml: 10 }, { ing: 'Prosecco', ml: 30 }] },
+        { id: 72, name: 'Bee’s Knees', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Scorza di limone o arancia', spec: [{ ing: 'Gin', ml: 60 }, { ing: 'Sciroppo di Miele', ml: 20 }, { ing: 'Succo di Limone Fresco', ml: 20 }] },
+        { id: 73, name: 'Bramble', cat: 'newera', glass: 'Tumbler Basso con ghiaccio tritato', tech: 'Shake & Strain su ghiaccio tritato + Crème de Mûre', garnish: 'More fresche e fetta di limone', spec: [{ ing: 'Gin', ml: 50 }, { ing: 'Succo di Limone Fresco', ml: 25 }, { ing: 'Sciroppo di Zucchero', ml: 12.5 }, { ing: 'Crème de Mûre', ml: 15 }] },
+        { id: 74, name: 'Canchanchara', cat: 'newera', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Sciogli miele con lime/acqua + Stir con ghiaccio', garnish: 'Spicchio di lime', spec: [{ ing: 'Aguardiente Cubano / Rum Bianco', ml: 60 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Miele Naturale Liquido', ml: 15 }] },
+        { id: 75, name: 'Chartreuse Swizzle', cat: 'newera', glass: 'Tumbler Alto (Collins)', tech: 'Swizzle con ghiaccio tritato', garnish: 'Ciuffo di menta e noce moscata', spec: [{ ing: 'Chartreuse Verde', ml: 45 }, { ing: 'Succo d\'Ananas Fresco', ml: 30 }, { ing: 'Succo di Lime Fresco', ml: 22.5 }, { ing: 'Sciroppo di Falernum', ml: 15 }] },
+        { id: 76, name: 'Dark ’N’ Stormy', cat: 'newera', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio (Ginger Beer + Rum in float)', garnish: 'Spicchio di lime', spec: [{ ing: 'Rum Scuro / Goslings Black Seal', ml: 60 }, { ing: 'Ginger Beer', ml: 100 }] },
+        { id: 77, name: 'Dirty Martini', cat: 'newera', glass: 'Coppa Martini', tech: 'Stir & Strain', garnish: 'Olive verdi su pick', spec: [{ ing: 'Vodka o Gin', ml: 60 }, { ing: 'Vermouth Extra Dry', ml: 10 }, { ing: 'Salamoia di Olive (Olive Brine)', ml: 15 }] },
+        { id: 78, name: 'Don’s Special Daiquiri', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Ciliegia al maraschino o lime', spec: [{ ing: 'Rum Scuro', ml: 30 }, { ing: 'Rum Dorato', ml: 30 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Sciroppo di Frutto della Passione', ml: 15 }, { ing: 'Sciroppo di Miele', ml: 15 }] },
+        { id: 79, name: 'Espresso Martini', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake vigoroso & Double Strain', garnish: '3 chicchi di caffè', spec: [{ ing: 'Vodka', ml: 50 }, { ing: 'Liquore al Caffè', ml: 30 }, { ing: 'Caffè Espresso Caldo/Fresco', ml: 30 }, { ing: 'Sciroppo di Zucchero (opzionale)', ml: 5 }] },
+        { id: 80, name: 'Fernandito', cat: 'newera', glass: 'Tumbler Alto con abbondante ghiaccio', tech: 'Build con ghiaccio e Stir', garnish: 'Scorza o fetta di limone', spec: [{ ing: 'Fernet-Branca', ml: 50 }, { ing: 'Cola', ml: 120 }] },
+        { id: 81, name: 'French Martini', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Scorza di limone', spec: [{ ing: 'Vodka', ml: 45 }, { ing: 'Chambord (Liquore ai Lamponi)', ml: 15 }, { ing: 'Succo d\'Ananas Fresco', ml: 15 }] },
+        { id: 82, name: 'Gin Basil Smash', cat: 'newera', glass: 'Tumbler Basso con ghiaccio', tech: 'Muddle basilico + Shake & Double Strain', garnish: 'Ciuffo di basilico fresco', spec: [{ ing: 'Gin', ml: 60 }, { ing: 'Succo di Limone Fresco', ml: 22.5 }, { ing: 'Sciroppo di Zucchero 1:1', ml: 15 }, { ing: 'Foglie di Basilico Fresco', ml: 12 }] },
+        { id: 83, name: 'Grand Margarita', cat: 'newera', glass: 'Coppa Margarita con bordo sale', tech: 'Shake & Strain', garnish: 'Spicchio di lime', spec: [{ ing: 'Tequila 100% Agave', ml: 45 }, { ing: 'Grand Marnier', ml: 30 }, { ing: 'Succo di Lime Fresco', ml: 20 }] },
+        { id: 84, name: 'IBA Tiki', cat: 'newera', glass: 'Tiki Mug o Tumbler Alto', tech: 'Shake & Strain su ghiaccio', garnish: 'Ananas, lime e menta', spec: [{ ing: 'Rum Agricolo / Bianco', ml: 45 }, { ing: 'Succo di Guava / Ananas', ml: 45 }, { ing: 'Succo di Lime Fresco', ml: 20 }, { ing: 'Sciroppo di Zucchero / Falernum', ml: 15 }] },
+        { id: 85, name: 'Illegal', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Scorza di limone o ciliegia', spec: [{ ing: 'Mezcal Espadín', ml: 30 }, { ing: 'Rum Bianco', ml: 15 }, { ing: 'Liquore al Maraschino', ml: 7.5 }, { ing: 'Sciroppo di Zucchero', ml: 15 }, { ing: 'Succo di Lime Fresco', ml: 22.5 }, { ing: 'Ginger Beer / Zenzero', ml: 10 }] },
+        { id: 86, name: 'Jungle Bird', cat: 'newera', glass: 'Tumbler Basso o Tiki Mug', tech: 'Shake & Strain su ghiaccio', garnish: 'Fetta d\'ananas', spec: [{ ing: 'Rum Scuro', ml: 45 }, { ing: 'Bitter Campari', ml: 22.5 }, { ing: 'Succo d\'Ananas Fresco', ml: 45 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Sciroppo di Zucchero Demerara', ml: 15 }] },
+        { id: 87, name: 'Kamikaze', cat: 'newera', glass: 'Coppa Cocktail o Shot', tech: 'Shake & Strain', garnish: 'Spicchio di lime', spec: [{ ing: 'Vodka', ml: 30 }, { ing: 'Triple Sec', ml: 30 }, { ing: 'Succo di Lime Fresco', ml: 30 }] },
+        { id: 88, name: 'Lemon Drop Martini', cat: 'newera', glass: 'Coppa Cocktail con bordo zucchero', tech: 'Shake & Double Strain', garnish: 'Ruota di limone', spec: [{ ing: 'Vodka', ml: 45 }, { ing: 'Triple Sec', ml: 20 }, { ing: 'Succo di Limone Fresco', ml: 20 }, { ing: 'Sciroppo di Zucchero', ml: 15 }] },
+        { id: 89, name: 'Missionary’s Downfall', cat: 'newera', glass: 'Coppa o Tumbler con ghiaccio tritato', tech: 'Blend / Shake con ghiaccio tritato', garnish: 'Rametto di menta e ananas', spec: [{ ing: 'Rum Bianco', ml: 30 }, { ing: 'Peach Brandy / Liquore alla Pesca', ml: 15 }, { ing: 'Succo d\'Ananas Fresco', ml: 45 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Sciroppo di Miele', ml: 15 }, { ing: 'Foglie di Menta Fresca', ml: 12 }] },
+        { id: 90, name: 'Naked and Famous', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Nessuna o scorza di lime', spec: [{ ing: 'Mezcal', ml: 22.5 }, { ing: 'Aperol', ml: 22.5 }, { ing: 'Chartreuse Gialla', ml: 22.5 }, { ing: 'Succo di Lime Fresco', ml: 22.5 }] },
+        { id: 91, name: 'New York Sour', cat: 'newera', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Shake & Strain + Float Vino Rosso', garnish: 'Scorza di limone', spec: [{ ing: 'Rye Whiskey o Bourbon', ml: 60 }, { ing: 'Succo di Limone Fresco', ml: 22.5 }, { ing: 'Sciroppo di Zucchero', ml: 15 }, { ing: 'Albume (opzionale)', ml: 15 }, { ing: 'Vino Rosso Corposo (Float)', ml: 15 }] },
+        { id: 92, name: 'Old Cuban', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake (base/lime/zucchero/menta) + Top Champagne', garnish: 'Foglia di menta', spec: [{ ing: 'Rum Invecchiato', ml: 45 }, { ing: 'Succo di Lime Fresco', ml: 22.5 }, { ing: 'Sciroppo di Zucchero', ml: 30 }, { ing: 'Foglie di Menta Fresca', ml: 8 }, { ing: 'Angostura Bitters', ml: 2 }, { ing: 'Champagne Brut', ml: 60 }] },
+        { id: 93, name: 'Paloma', cat: 'newera', glass: 'Tumbler Alto (Highball)', tech: 'Build su ghiaccio e Stir', garnish: 'Spicchio di pompelmo rosa o lime', spec: [{ ing: 'Tequila 100% Agave', ml: 50 }, { ing: 'Succo di Lime Fresco', ml: 5 }, { ing: 'Soda al Pompelmo Rosa', ml: 100 }, { ing: 'Pizzico di Sale', ml: 1 }] },
+        { id: 94, name: 'Paper Plane', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Nessuna', spec: [{ ing: 'Bourbon Whiskey', ml: 22.5 }, { ing: 'Aperol', ml: 22.5 }, { ing: 'Amaro Nonino', ml: 22.5 }, { ing: 'Succo di Limone Fresco', ml: 22.5 }] },
+        { id: 95, name: 'Penicillin', cat: 'newera', glass: 'Tumbler Basso su ghiaccio', tech: 'Shake & Strain + Float Scotch Torbato', garnish: 'Zenzero candito', spec: [{ ing: 'Blended Scotch Whisky', ml: 60 }, { ing: 'Succo di Limone Fresco', ml: 22.5 }, { ing: 'Sciroppo di Miele & Zenzero', ml: 22.5 }, { ing: 'Islay Single Malt Torbato (Float)', ml: 7.5 }] },
+        { id: 96, name: 'Russian Spring Punch', cat: 'newera', glass: 'Tumbler Alto (Highball)', tech: 'Shake (base/limone/cassis/zucchero) + Top Spumante', garnish: 'Mora e fetta di limone', spec: [{ ing: 'Vodka', ml: 25 }, { ing: 'Crème de Cassis', ml: 15 }, { ing: 'Succo di Limone Fresco', ml: 25 }, { ing: 'Sciroppo di Zucchero', ml: 10 }, { ing: 'Spumante Brut', ml: 45 }] },
+        { id: 97, name: 'Southside', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Muddle menta + Shake & Double Strain', garnish: 'Ciuffo di menta fresca', spec: [{ ing: 'Gin', ml: 60 }, { ing: 'Succo di Lime Fresco', ml: 30 }, { ing: 'Sciroppo di Zucchero', ml: 15 }, { ing: 'Foglie di Menta Fresca', ml: 10 }] },
+        { id: 98, name: 'Spicy Fifty', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Peperoncino fresco o miele piccante', spec: [{ ing: 'Vodka alla Vaniglia', ml: 50 }, { ing: 'Sciroppo di Miele', ml: 15 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Eldorado / Liquore ai Fiori di Sambuco', ml: 10 }, { ing: 'Peperoncino Fresco (fette)', ml: 2 }] },
+        { id: 99, name: 'Suffering Bastard', cat: 'newera', glass: 'Tumbler Alto (Collins)', tech: 'Shake & Strain su ghiaccio', garnish: 'Rametto di menta e fetta d\'arancia', spec: [{ ing: 'Cognac / Brandy', ml: 30 }, { ing: 'Gin', ml: 30 }, { ing: 'Succo di Lime Fresco', ml: 15 }, { ing: 'Angostura Bitters', ml: 2 }, { ing: 'Ginger Beer', ml: 80 }] },
+        { id: 100, name: 'Ti’ Punch', cat: 'newera', glass: 'Tumbler Basso (Old Fashioned)', tech: 'Stir nel bicchiere con scorza/spicchio di lime', garnish: 'Scorza o spicchio di lime verde', spec: [{ ing: 'Rum Agricole Blanc (50°-55%)', ml: 60 }, { ing: 'Sciroppo di Zucchero di Canna', ml: 15 }, { ing: 'Lime Verde Fresco', ml: 10 }] },
+        { id: 101, name: 'Trinidad Sour', cat: 'newera', glass: 'Coppa Cocktail', tech: 'Shake & Double Strain', garnish: 'Scorza di limone', spec: [{ ing: 'Angostura Aromatic Bitters', ml: 45 }, { ing: 'Orzata (Mandorla)', ml: 30 }, { ing: 'Succo di Limone Fresco', ml: 22.5 }, { ing: 'Rye Whiskey', ml: 15 }] },
+        { id: 102, name: 'Ve.N.To', cat: 'newera', glass: 'Coppa o Tumbler Basso', tech: 'Shake & Double Strain', garnish: 'Scorza di limone', spec: [{ ing: 'Grappa Bianca / Invecchiata', ml: 45 }, { ing: 'Succo di Limone Fresco', ml: 22.5 }, { ing: 'Camomilla / Sciroppo di Camomilla', ml: 15 }, { ing: 'Miele / Liquore Locale', ml: 10 }] }
+      ];
+
+      // =================================================================
+      // DIZIONARIO BILINGUE IT / EN
+      // =================================================================
+      const i18n = {
+        it: {
+          guideBtn: 'Guida Rapida',
+          signatureBtn: 'Cocktail Signature',
+          downloadShortBtn: 'Scarica HTML',
+          downloadHtmlBtn: 'Scarica HTML (Self-Hosted)',
+          mainTitle: 'Il Laboratorio del Professore 1862',
+          mainSubtitle: 'Cinque Strumenti di Precisione per il Banco, l\'Archivio Completo dei 102 Cocktail IBA e Creatore Ricette Signature.',
+          tab1Nav: 'Pre-Batch & Diluizione',
+          tab2Nav: 'Food Cost & Pricing',
+          tab3Nav: 'Sciroppi & Acidità',
+          tab4Nav: 'Unità & ABV Reale',
+          tab5Nav: 'Svuota-Bottigliera',
+          tab6Nav: 'Archivio 102 IBA',
+          t1Heading: 'Calcolatore Pre-Batch & Diluizione Bottiglie',
+          t1Sub: 'Scala qualsiasi ricetta al millilitro esatto per bottiglie pronte al servizio, includendo l\'acqua di diluizione.',
+          presetsLabel: 'Ricette:',
+          t1DrinkNameLabel: 'Nome della Preparazione',
+          addIngBtn: '+ Aggiungi Ingrediente',
+          colIngredient: 'Ingrediente',
+          colQty: 'Dose',
+          colUnit: 'Unità',
+          t1BottleCapLabel: 'Capacità Singola Bottiglia',
+          customSizeOpt: 'Capacità personalizzata (ml)',
+          t1BottleCountLabel: 'Numero di Bottiglie',
+          t1DilutionLabel: 'Tecnica & Diluizione Acqua (%)',
+          dilStirred: 'Mescolato / Stirred (+18% acqua)',
+          dilShaken: 'Shakerato / Shaken (+25% acqua)',
+          dilBuilt: 'Diretto / Built (+10% acqua)',
+          dilNone: 'Senza diluizione (0% - solo base)',
+          dilCustom: 'Percentuale manuale (%)',
+          t1ResultHeader: 'Formula di Imbottigliamento',
+          kpiTotalVol: 'Volume Totale',
+          kpiWater: 'Acqua Natura',
+          kpiServings: 'Drink Ricavati',
+          t1LabelBoxTitle: 'Etichetta per Bottiglia di Servizio',
+          copyLabelBtn: '📋 Copia Etichetta',
+          t2Heading: 'Cost-Control & Drink Pricing (Food Cost)',
+          t2Sub: 'Calcola il costo reale a bicchiere, il margine netto e il prezzo di vendita consigliato sul menu.',
+          t2ColBottleCost: 'Costo Bott. (€)',
+          t2ColBottleMl: 'Bott. (ml)',
+          t2ColPourMl: 'Dose (ml)',
+          t2ExtraCostLabel: 'Ghiaccio / Garnish (€)',
+          t2VatLabel: 'Aliquota IVA (%)',
+          t2MenuPriceLabel: 'Tuo Prezzo Menu (€)',
+          t2TargetFcLabel: 'Food Cost Target Desiderato',
+          t2SummaryTitle: 'Bilancio del Bicchiere',
+          t2CardProdCost: 'Costo Produzione',
+          t2CardRecPrice: 'Prezzo Consigliato',
+          t2CardNetProfit: 'Guadagno Netto',
+          t2CardActualFc: 'Food Cost Reale',
+          t2CopyCostBtn: '📋 Copia Scheda Costi Drink',
+          t3Heading: 'Laboratorio Sciroppi, Brix & Acidificazione Succhi',
+          t3Sub: 'Dosi al grammo per preparazioni homemade e bilanciamento acido degli agrumi secondo la tecnica moderna.',
+          t3SubA: 'A. Sciroppi & Oleo-Saccharum',
+          t3PrepTypeLabel: 'Tipo di Preparazione',
+          t3BaseWeightLabel: 'Peso Ingrediente Base (grammi)',
+          t3CopySyrupBtn: '📋 Copia Ricetta Sciroppo',
+          t3SubB: 'B. Acidificazione Succhi (Calibrazione Lime 6%)',
+          t3JuiceSourceLabel: 'Succo di Partenza',
+          t3JuiceMlLabel: 'Volume Succo (ml)',
+          t3TargetAcidLabel: 'Acidità Target (%)',
+          t3StartAcidLabel: 'Acidità Naturale di Partenza (%)',
+          t3CopyAcidBtn: '📋 Copia Formula Acidificazione',
+          t4Heading: 'Convertitore Storico da Banco & Gradazione ABV Reale',
+          t4Sub: 'Conversione istantanea tra once, dash, barspoon e millilitri, più calcolo dell\'alcol reale servito nel bicchiere.',
+          t4SubA: 'A. Convertitore Rapido Misure',
+          t4SubB: 'B. Calcolatore ABV % Reale nel Bicchiere',
+          t4IceDilutionLabel: 'Tecnica & Diluizione Ghiaccio',
+          t4PreVol: 'Vol. Pre-Ghiaccio',
+          t4PostVol: 'Vol. Servito',
+          t4PureAlc: 'Alcol Puro',
+          t4FinalAbv: 'ABV Reale',
+          t5Heading: 'Generatore "Svuota-Bottigliera" (Bilanciamento Anti-Spreco)',
+          t5Sub: 'Seleziona gli ingredienti che hai fermi sul banco: il Professore costruirà 4 ricette bilanciate pronte da mettere in carta o come fuori-menu.',
+          t5BaseLabel: '1. Base Alcolica',
+          t5ModLabel: '2. Modificatore / Liquore',
+          t5AcidLabel: '3. Parte Acida / Succo',
+          t5SweetLabel: '4. Parte Dolce / Sciroppo',
+          t5GenBtn: '⚗️ Formula 4 Drink Bilanciati',
+          t6Heading: 'Archivio Completo dei 102 Cocktail IBA & Signature',
+          t6Sub: 'Ricette complete con ingredienti e dosi in ml, moltiplicatore rapido (1x–5x), invio diretto a Pre-Batch/Food Cost e ricette Signature personali.',
+          t6SearchLabel: 'Ricerca per nome o ingrediente',
+          t6CatLabel: 'Sezione / Collezione',
+          catAll: 'Tutti (102 IBA + Signature)',
+          t6MultLabel: 'Moltiplicatore Dosi',
+          sigModalTitle: '⚗️ Cocktail Signature — Personalizza la Tua Ricetta',
+          footerTagline: 'Strumenti digitali gratuiti, AI e risorse pratiche per creator e professionisti del bancone.',
+          modalTitle: '📜 Manuale Rapido degli Strumenti da Banco',
+          modalGotIt: 'Torna al Banco',
+          toastCopied: 'Copiato negli appunti!',
+          toastDownloaded: 'File HTML scaricato!',
+          modalHtml: `
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">I. Pre-Batch & Diluizione Bottiglie</p>
+              <p class="text-sm text-ink-soft">Inserisci la ricetta singola, scegli formato e numero di bottiglie e indica la diluizione (+18% mescolato, +25% shakerato) per ottenere dosi al millilitro e acqua naturale.</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">II. Food Cost & Drink Pricing</p>
+              <p class="text-sm text-ink-soft">Inserisci costo bottiglia, ml versati, ghiaccio/garnish e target food cost per ottenere costo a bicchiere, prezzo consigliato IVA inclusa e guadagno netto.</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">III. Sciroppi, Brix & Acidificazione</p>
+              <p class="text-sm text-ink-soft">Calcola le dosi in grammi per sciroppi 1:1, 2:1, miele 3:1, oleo-saccharum e le aggiunte di acido citrico e malico per portare un succo all'acidità del lime (6%).</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">IV. Convertitore Unità & ABV Reale</p>
+              <p class="text-sm text-ink-soft">Converti subito oz, cl, ml, dash e barspoon e calcola la gradazione alcolica reale servita nel bicchiere dopo la diluizione del ghiaccio.</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">V. Svuota-Bottigliera</p>
+              <p class="text-sm text-ink-soft">Combina 4 ingredienti presenti sul banco per generare 4 proposte bilanciate (Sour, Highball, Stirred Twist e Smash).</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">VI. Archivio 102 IBA & Cocktail Signature</p>
+              <p class="text-sm text-ink-soft">Consulta tutti i 102 cocktail IBA con ingredienti e dosi in ml, scala 1x–5x, invia al Pre-Batch oppure crea e salva le tue ricette Signature personalizzate.</p>
+            </div>
+          `
+        },
+        en: {
+          guideBtn: 'Quick Guide',
+          signatureBtn: 'Cocktail Signature',
+          downloadShortBtn: 'Download HTML',
+          downloadHtmlBtn: 'Download HTML (Self-Hosted)',
+          mainTitle: 'The Professor’s 1862 Laboratory',
+          mainSubtitle: 'Five Precision Bar Instruments, the Complete 102 IBA Cocktails Codex & Custom Signature Recipe Builder.',
+          tab1Nav: 'Pre-Batch & Dilution',
+          tab2Nav: 'Food Cost & Pricing',
+          tab3Nav: 'Syrups & Acidity',
+          tab4Nav: 'Units & Final ABV',
+          tab5Nav: 'Backbar Generator',
+          tab6Nav: '102 IBA Archive',
+          t1Heading: 'Pre-Batch & Bottle Dilution Calculator',
+          t1Sub: 'Scale any single-drink spec to exact milliliters for bottled service, including dilution water.',
+          presetsLabel: 'Specs:',
+          t1DrinkNameLabel: 'Batch Preparation Name',
+          addIngBtn: '+ Add Ingredient',
+          colIngredient: 'Ingredient',
+          colQty: 'Amount',
+          colUnit: 'Unit',
+          t1BottleCapLabel: 'Single Bottle Capacity',
+          customSizeOpt: 'Custom capacity (ml)',
+          t1BottleCountLabel: 'Number of Bottles',
+          t1DilutionLabel: 'Technique & Water Dilution (%)',
+          dilStirred: 'Stirred (+18% water)',
+          dilShaken: 'Shaken (+25% water)',
+          dilBuilt: 'Built (+10% water)',
+          dilNone: 'No dilution (0% - base only)',
+          dilCustom: 'Manual percentage (%)',
+          t1ResultHeader: 'Bottling Formula',
+          kpiTotalVol: 'Total Volume',
+          kpiWater: 'Still Water',
+          kpiServings: 'Yield (Drinks)',
+          t1LabelBoxTitle: 'Service Bottle Label',
+          copyLabelBtn: '📋 Copy Label',
+          t2Heading: 'Cost-Control & Drink Pricing (Food Cost)',
+          t2Sub: 'Calculate exact pour cost per glass, net profit, and recommended menu price.',
+          t2ColBottleCost: 'Bottle Cost (€)',
+          t2ColBottleMl: 'Bottle (ml)',
+          t2ColPourMl: 'Pour (ml)',
+          t2ExtraCostLabel: 'Ice / Garnish (€)',
+          t2VatLabel: 'VAT / Tax Rate (%)',
+          t2MenuPriceLabel: 'Your Menu Price (€)',
+          t2TargetFcLabel: 'Target Food Cost (%)',
+          t2SummaryTitle: 'Glass Ledger',
+          t2CardProdCost: 'Production Cost',
+          t2CardRecPrice: 'Recommended Price',
+          t2CardNetProfit: 'Net Profit',
+          t2CardActualFc: 'Actual Food Cost',
+          t2CopyCostBtn: '📋 Copy Cost Sheet',
+          t3Heading: 'Syrups, Brix & Juice Acid-Adjusting Lab',
+          t3Sub: 'Exact gram ratios for homemade syrups and modern citrus acid calibration.',
+          t3SubA: 'A. Syrups & Oleo-Saccharum',
+          t3PrepTypeLabel: 'Preparation Type',
+          t3BaseWeightLabel: 'Base Ingredient Weight (grams)',
+          t3CopySyrupBtn: '📋 Copy Syrup Recipe',
+          t3SubB: 'B. Juice Acid-Adjusting (6% Lime Standard)',
+          t3JuiceSourceLabel: 'Base Juice',
+          t3JuiceMlLabel: 'Juice Volume (ml)',
+          t3TargetAcidLabel: 'Target Acidity (%)',
+          t3StartAcidLabel: 'Starting Natural Acidity (%)',
+          t3CopyAcidBtn: '📋 Copy Acid Formula',
+          t4Heading: 'Bar Unit Converter & In-Glass ABV Calculator',
+          t4Sub: 'Instant conversion across oz, dash, barspoon, and ml, plus final diluted ABV% in the glass.',
+          t4SubA: 'A. Quick Bar Converter',
+          t4SubB: 'B. Real In-Glass ABV % Calculator',
+          t4IceDilutionLabel: 'Technique & Ice Dilution',
+          t4PreVol: 'Pre-Ice Vol.',
+          t4PostVol: 'Served Vol.',
+          t4PureAlc: 'Pure Alcohol',
+          t4FinalAbv: 'Final ABV',
+          t5Heading: 'Zero-Waste Backbar Cocktail Generator',
+          t5Sub: 'Pick 4 bottles/ingredients sitting on your bar: the Professor builds 4 balanced specs ready for service.',
+          t5BaseLabel: '1. Base Spirit',
+          t5ModLabel: '2. Modifier / Liqueur',
+          t5AcidLabel: '3. Acid / Citrus',
+          t5SweetLabel: '4. Sweetener / Syrup',
+          t5GenBtn: '⚗️ Generate 4 Balanced Specs',
+          t6Heading: 'Complete 102 IBA Cocktails Archive & Signature',
+          t6Sub: 'Full recipes with ingredients and ml doses, 1x–5x scaling, direct Pre-Batch transfer, and custom Signature recipes.',
+          t6SearchLabel: 'Search by name or ingredient',
+          t6CatLabel: 'Section / Collection',
+          catAll: 'All (102 IBA + Signature)',
+          t6MultLabel: 'Dose Multiplier',
+          sigModalTitle: '⚗️ Cocktail Signature — Customize Your Recipe',
+          footerTagline: 'Free digital tools, AI, and practical resources for creators and bartending professionals.',
+          modalTitle: '📜 Field Manual for the Bar Instruments',
+          modalGotIt: 'Return to the Bar',
+          toastCopied: 'Copied to clipboard!',
+          toastDownloaded: 'HTML file downloaded!',
+          modalHtml: `
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">I. Pre-Batch & Dilution</p>
+              <p class="text-sm text-ink-soft">Enter your single-drink spec, choose bottle size and count, and select dilution (+18% stirred, +25% shaken) to get exact milliliters and water weight.</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">II. Food Cost & Drink Pricing</p>
+              <p class="text-sm text-ink-soft">Enter bottle purchase prices, sizes, pour amounts, and garnish/ice cost to see real pour cost, recommended VAT-inclusive menu price, and net profit.</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">III. Syrups, Brix & Acid-Adjusting</p>
+              <p class="text-sm text-ink-soft">Calculate exact grams for 1:1, 2:1, Honey 3:1, Oleo-Saccharum, and Citric/Malic acid additions to bring orange, pineapple, or grapefruit juice to lime strength (6%).</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">IV. Units & Final ABV</p>
+              <p class="text-sm text-ink-soft">Convert oz, cl, ml, dash, and barspoon instantly and calculate the true diluted ABV% served in the glass.</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">V. Zero-Waste Backbar Generator</p>
+              <p class="text-sm text-ink-soft">Combine 4 bottles on your bar to generate 4 balanced drink specs (Sour, Highball, Stirred Twist, and Smash).</p>
+            </div>
+            <div class="vintage-subcard p-3 rounded">
+              <p class="font-bold text-ink">VI. 102 IBA Archive & Cocktail Signature</p>
+              <p class="text-sm text-ink-soft">Browse all 102 IBA cocktails with ingredients and ml doses, scale 1x–5x, send to Pre-Batch, or create and save custom Signature recipes.</p>
+            </div>
+          `
+        }
+      };
+
+      let toastTimer = null;
+      function showToast(msg, icon = '✒️') {
+        const box = document.getElementById('toastBox');
+        const msgEl = document.getElementById('toastMsg');
+        const iconEl = document.getElementById('toastIcon');
+        if (!box || !msgEl || !iconEl) return;
+        msgEl.textContent = msg;
+        iconEl.textContent = icon;
+        box.classList.remove('translate-y-24', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('translate-y-24', 'opacity-0');
+        }, 2500);
+      }
+
+      function copyToClipboard(text) {
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(i18n[state.lang].toastCopied, '📋');
+        } catch (err) {
+          console.error('Errore copia:', err);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function toMl(qty, unit) {
+        const val = parseFloat(qty) || 0;
+        switch (unit) {
+          case 'cl': return val * 10;
+          case 'oz': return val * 29.5735;
+          case 'dash': return val * 0.9;
+          case 'bsp': return val * 5;
+          default: return val;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Variabili di sintesi per copia rapida
+      let lastCostSummaryText = '';
+      let lastSyrupText = '';
+      let lastAcidText = '';
+
+      // =================================================================
+      // TAB 1: PRE-BATCH & DILUIZIONE BOTTIGLIE
+      // =================================================================
+      const batchListEl = document.getElementById('batchIngredientsList');
+      const batchDrinkNameInput = document.getElementById('batchDrinkName');
+      const batchIbaDropdownEl = document.getElementById('batchIbaDropdown');
+
+      function addBatchRow(name = '', qty = 30, unit = 'ml', highlight = false) {
+        const row = document.createElement('div');
+        row.className = `batch-ing-row grid grid-cols-12 gap-2 items-center rounded px-1.5 py-1 transition ${highlight ? 'bg-brass/25 ring-1 ring-brass-dark' : ''}`;
+        row.innerHTML = `
+          <input type="text" value="${escapeHtml(name)}" placeholder="Es. Gin London Dry" class="b-name vintage-input col-span-6 rounded px-2.5 py-1.5 text-sm ${highlight ? 'border-ink bg-parchment-light font-bold' : ''}">
+          <input type="number" value="${qty}" min="0" step="0.5" class="b-qty vintage-input col-span-3 rounded px-2 py-1.5 text-sm ${highlight ? 'border-ink bg-parchment-light font-bold' : ''}">
+          <select class="b-unit vintage-input col-span-2 rounded px-1.5 py-1.5 text-xs cursor-pointer">
+            <option value="ml" ${unit === 'ml' ? 'selected' : ''}>ml</option>
+            <option value="cl" ${unit === 'cl' ? 'selected' : ''}>cl</option>
+            <option value="oz" ${unit === 'oz' ? 'selected' : ''}>oz</option>
+            <option value="dash" ${unit === 'dash' ? 'selected' : ''}>dash</option>
+            <option value="bsp" ${unit === 'bsp' ? 'selected' : ''}>bsp</option>
+          </select>
+          <button type="button" class="b-del col-span-1 text-oxblood hover:bg-oxblood/10 rounded py-1 font-bold text-xs cursor-pointer">✕</button>
+        `;
+
+        row.querySelector('.b-del').addEventListener('click', () => {
+          row.remove();
+          recalcBatch();
+        });
+        row.querySelectorAll('input, select').forEach(el => {
+          el.addEventListener('input', recalcBatch);
+          el.addEventListener('change', recalcBatch);
+        });
+
+        batchListEl.appendChild(row);
+      }
+
+      function selectIbaDrinkForBatch(drink) {
+        if (!drink) return;
+        batchDrinkNameInput.value = drink.name;
+        batchListEl.innerHTML = '';
+        drink.spec.forEach(item => {
+          addBatchRow(item.ing, item.ml, 'ml', true);
+        });
+        closeBatchIbaDropdown();
+        recalcBatch();
+        showToast(`#${drink.id} ${drink.name}: ingredienti caricati ed evidenziati!`, '🍸');
+      }
+
+      function renderBatchIbaDropdown(filterText = '') {
+        const q = String(filterText || '').trim().toLowerCase();
+        const matches = IBA_COCKTAILS.filter(c => {
+          if (!q || c.name.toLowerCase() === q) return true;
+          return c.name.toLowerCase().includes(q) || c.spec.some(s => s.ing.toLowerCase().includes(q));
+        });
+
+        if (!matches.length) {
+          batchIbaDropdownEl.innerHTML = `<div class="p-3 text-xs italic text-ink-muted">Nessun cocktail IBA trovato.</div>`;
+          return;
+        }
+
+        batchIbaDropdownEl.innerHTML = '';
+        matches.forEach(drink => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-3 py-2 hover:bg-parchment-dark transition flex flex-col gap-0.5 cursor-pointer';
+          const ingSummary = drink.spec.map(s => `${s.ing} (${s.ml}ml)`).join(' • ');
+          btn.innerHTML = `
+            <span class="text-xs font-display font-bold text-ink">#${drink.id} ${escapeHtml(drink.name)}</span>
+            <span class="text-[11px] text-brass-deep font-semibold truncate">${escapeHtml(ingSummary)}</span>
+          `;
+          btn.addEventListener('click', () => selectIbaDrinkForBatch(drink));
+          batchIbaDropdownEl.appendChild(btn);
+        });
+      }
+
+      function openBatchIbaDropdown(filterText = '') {
+        renderBatchIbaDropdown(filterText);
+        batchIbaDropdownEl.classList.remove('hidden');
+      }
+
+      function closeBatchIbaDropdown() {
+        batchIbaDropdownEl.classList.add('hidden');
+      }
+
+      function loadBatchPreset(presetKey) {
+        batchListEl.innerHTML = '';
+        if (presetKey === 'daiquiri') {
+          document.getElementById('batchDrinkName').value = 'Daiquiri 1862';
+          addBatchRow('Rum Bianco', 60, 'ml');
+          addBatchRow('Succo di Lime Fresco', 20, 'ml');
+          addBatchRow('Sciroppo Semplice 1:1', 15, 'ml');
+          document.getElementById('batchDilutionPreset').value = '25';
+          document.getElementById('batchDilutionValue').value = 25;
+        } else if (presetKey === 'oldfashioned') {
+          document.getElementById('batchDrinkName').value = 'Old Fashioned';
+          addBatchRow('Bourbon Whiskey', 60, 'ml');
+          addBatchRow('Sciroppo Rich 2:1', 7.5, 'ml');
+          addBatchRow('Angostura Bitters', 3, 'dash');
+          document.getElementById('batchDilutionPreset').value = '18';
+          document.getElementById('batchDilutionValue').value = 18;
+        } else {
+          document.getElementById('batchDrinkName').value = 'Negroni Classico';
+          addBatchRow('Gin London Dry', 30, 'ml');
+          addBatchRow('Vermouth Rosso', 30, 'ml');
+          addBatchRow('Bitter Campari', 30, 'ml');
+          document.getElementById('batchDilutionPreset').value = '18';
+          document.getElementById('batchDilutionValue').value = 18;
+        }
+        recalcBatch();
+      }
+
+      function recalcBatch() {
+        try {
+          const drinkName = (document.getElementById('batchDrinkName').value || 'Pre-Batch').trim();
+          const bottleCapSelect = document.getElementById('batchBottleSize').value;
+          const customCapEl = document.getElementById('batchCustomSize');
+
+          if (bottleCapSelect === 'custom') {
+            customCapEl.classList.remove('hidden');
+          } else {
+            customCapEl.classList.add('hidden');
+          }
+
+          const bottleMl = bottleCapSelect === 'custom'
+            ? Math.max(50, parseFloat(customCapEl.value) || 700)
+            : parseFloat(bottleCapSelect) || 1000;
+
+          const bottleCount = Math.max(1, parseInt(document.getElementById('batchBottleCount').value, 10) || 1);
+          const dilutionPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('batchDilutionValue').value) || 0));
+
+          const rows = [];
+          let singleBaseMl = 0;
+
+          document.querySelectorAll('.batch-ing-row').forEach((r, idx) => {
+            const ingName = (r.querySelector('.b-name').value || `Ingrediente ${idx + 1}`).trim();
+            const qty = parseFloat(r.querySelector('.b-qty').value) || 0;
+            const unit = r.querySelector('.b-unit').value;
+            const mlVal = toMl(qty, unit);
+            if (mlVal > 0) {
+              singleBaseMl += mlVal;
+              rows.push({ name: ingName, singleMl: mlVal });
+            }
+          });
+
+          const totalTargetMl = bottleMl * bottleCount;
+          const singleWithDilutionMl = singleBaseMl * (1 + dilutionPct / 100);
+          const scaleFactor = singleWithDilutionMl > 0 ? (totalTargetMl / singleWithDilutionMl) : 0;
+
+          let totalWaterMl = 0;
+          const breakdownEl = document.getElementById('batchBreakdownList');
+          breakdownEl.innerHTML = '';
+
+          const labelLines = [];
+
+          rows.forEach(item => {
+            const batchMl = item.singleMl * scaleFactor;
+            const div = document.createElement('div');
+            div.className = 'py-1.5 px-2 rounded flex items-center justify-between gap-2 text-sm bg-brass/20 border border-brass-dark/40';
+            div.innerHTML = `
+              <span class="font-bold text-ink">✦ ${escapeHtml(item.name)}</span>
+              <span class="font-extrabold text-brass-deep">${batchMl.toFixed(1)} ml</span>
+            `;
+            breakdownEl.appendChild(div);
+            labelLines.push(`• ${item.name}: ${batchMl.toFixed(1)} ml`);
+          });
+
+          if (dilutionPct > 0 && singleBaseMl > 0) {
+            const rawBaseBatchMl = rows.reduce((sum, r) => sum + (r.singleMl * scaleFactor), 0);
+            totalWaterMl = Math.max(0, totalTargetMl - rawBaseBatchMl);
+            const waterDiv = document.createElement('div');
+            waterDiv.className = 'py-1.5 flex items-center justify-between gap-2 text-sm bg-parchment/70 px-2 rounded mt-1';
+            waterDiv.innerHTML = `
+              <span class="font-bold text-oxblood">💧 Acqua Naturale (${dilutionPct}% diluizione)</span>
+              <span class="font-extrabold text-oxblood">${totalWaterMl.toFixed(1)} ml (${Math.round(totalWaterMl)} g)</span>
+            `;
+            breakdownEl.appendChild(waterDiv);
+            labelLines.push(`• Acqua Naturale (${dilutionPct}%): ${totalWaterMl.toFixed(1)} ml`);
+          }
+
+          const servingsCount = singleWithDilutionMl > 0 ? (totalTargetMl / singleWithDilutionMl) : 0;
+
+          document.getElementById('batchTotalVolOut').textContent = `${Math.round(totalTargetMl)} ml`;
+          document.getElementById('batchWaterOut').textContent = `${Math.round(totalWaterMl)} ml`;
+          document.getElementById('batchServingsOut').textContent = servingsCount.toFixed(1);
+
+          const todayStr = new Date().toLocaleDateString('it-IT');
+          document.getElementById('batchLabelPreview').textContent = [
+            `PRE-BATCH: ${drinkName.toUpperCase()}`,
+            `Formato: ${bottleCount} x ${Math.round(bottleMl)} ml (${Math.round(totalTargetMl)} ml tot.)`,
+            `Diluizione: +${dilutionPct}% | Porzioni: ~${servingsCount.toFixed(1)} drink`,
+            `Data: ${todayStr}`,
+            `----------------------------------`,
+            ...labelLines
+          ].join('\n');
+        } catch (err) {
+          console.error('Errore recalcBatch:', err);
+        }
+      }
+
+      // =================================================================
+      // TAB 2: COST-CONTROL & DRINK PRICING (FOOD COST)
+      // =================================================================
+      const costListEl = document.getElementById('costIngredientsList');
+
+      function addCostRow(name = '', bottleCost = 18, bottleMl = 700, pourMl = 30) {
+        const row = document.createElement('div');
+        row.className = 'cost-ing-row grid grid-cols-12 gap-1.5 items-center';
+        row.innerHTML = `
+          <input type="text" value="${escapeHtml(name)}" placeholder="Ingrediente" class="c-name vintage-input col-span-4 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <input type="number" value="${bottleCost}" min="0" step="0.1" class="c-cost vintage-input col-span-3 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <input type="number" value="${bottleMl}" min="1" step="10" class="c-bml vintage-input col-span-2 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <input type="number" value="${pourMl}" min="0" step="1" class="c-pml vintage-input col-span-2 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <button type="button" class="c-del col-span-1 text-oxblood hover:bg-oxblood/10 rounded py-1 font-bold text-xs cursor-pointer">✕</button>
+        `;
+
+        row.querySelector('.c-del').addEventListener('click', () => {
+          row.remove();
+          recalcCost();
+        });
+        row.querySelectorAll('input').forEach(el => {
+          el.addEventListener('input', recalcCost);
+        });
+
+        costListEl.appendChild(row);
+      }
+
+      function recalcCost() {
+        try {
+          let ingredientsCost = 0;
+          const breakdownLinesEl = document.getElementById('costBreakdownLines');
+          breakdownLinesEl.innerHTML = '';
+          const summaryRows = [];
+
+          document.querySelectorAll('.cost-ing-row').forEach((r, idx) => {
+            const name = (r.querySelector('.c-name').value || `Voce ${idx + 1}`).trim();
+            const bCost = Math.max(0, parseFloat(r.querySelector('.c-cost').value) || 0);
+            const bMl = Math.max(1, parseFloat(r.querySelector('.c-bml').value) || 700);
+            const pMl = Math.max(0, parseFloat(r.querySelector('.c-pml').value) || 0);
+            const lineCost = (bCost / bMl) * pMl;
+            ingredientsCost += lineCost;
+
+            const lineDiv = document.createElement('div');
+            lineDiv.className = 'py-1 flex items-center justify-between text-xs';
+            lineDiv.innerHTML = `<span>${escapeHtml(name)} (${pMl} ml)</span><span class="font-bold">€ ${lineCost.toFixed(2)}</span>`;
+            breakdownLinesEl.appendChild(lineDiv);
+            summaryRows.push(`• ${name} (${pMl} ml): € ${lineCost.toFixed(2)}`);
+          });
+
+          const extraCost = Math.max(0, parseFloat(document.getElementById('costExtraGlass').value) || 0);
+          const totalProdCost = ingredientsCost + extraCost;
+
+          const vatPct = Math.max(0, parseFloat(document.getElementById('costVatRate').value) || 0);
+          const actualMenuPrice = Math.max(0.01, parseFloat(document.getElementById('costActualPrice').value) || 10);
+          const targetFcPct = Math.max(5, Math.min(80, parseFloat(document.getElementById('costTargetSlider').value) || 20));
+
+          document.getElementById('costTargetBadge').textContent = `${targetFcPct}%`;
+
+          // Prezzo netto senza IVA e prezzo consigliato lordo IVA
+          const netMenuPrice = actualMenuPrice / (1 + vatPct / 100);
+          const actualFc = netMenuPrice > 0 ? (totalProdCost / netMenuPrice) * 100 : 0;
+
+          const recommendedNetPrice = totalProdCost / (targetFcPct / 100);
+          const recommendedGrossPrice = recommendedNetPrice * (1 + vatPct / 100);
+          const netProfitPerGlass = netMenuPrice - totalProdCost;
+
+          document.getElementById('outProdCost').textContent = `€ ${totalProdCost.toFixed(2)}`;
+          document.getElementById('outRecPrice').textContent = `€ ${recommendedGrossPrice.toFixed(2)}`;
+          document.getElementById('outNetProfit').textContent = `€ ${netProfitPerGlass.toFixed(2)}`;
+          document.getElementById('outActualFc').textContent = `${actualFc.toFixed(1)}%`;
+
+          const lightBox = document.getElementById('fcTrafficLight');
+          const statusText = document.getElementById('fcStatusText');
+          const vatNote = document.getElementById('fcVatNote');
+          vatNote.textContent = `Netto: € ${netMenuPrice.toFixed(2)} (IVA ${vatPct}%)`;
+
+          if (actualFc <= targetFcPct) {
+            lightBox.className = 'p-3 rounded-lg border border-sage bg-sage/10 text-sage text-sm font-bold flex items-center justify-between';
+            statusText.textContent = '● Margine sano e in target';
+          } else if (actualFc <= targetFcPct + 6) {
+            lightBox.className = 'p-3 rounded-lg border border-brass-dark bg-brass/15 text-brass-deep text-sm font-bold flex items-center justify-between';
+            statusText.textContent = '● Attenzione: leggermente sopra target';
+          } else {
+            lightBox.className = 'p-3 rounded-lg border border-oxblood bg-oxblood/10 text-oxblood text-sm font-bold flex items-center justify-between';
+            statusText.textContent = '● Food Cost alto: rivedi dosi o prezzo';
+          }
+
+          lastCostSummaryText = [
+            `SCHEDA FOOD COST & PRICING`,
+            ...summaryRows,
+            `• Ghiaccio / Garnish: € ${extraCost.toFixed(2)}`,
+            `Costo Produzione: € ${totalProdCost.toFixed(2)}`,
+            `Prezzo Menu: € ${actualMenuPrice.toFixed(2)} (IVA ${vatPct}%)`,
+            `Food Cost Reale: ${actualFc.toFixed(1)}% | Margine Netto: € ${netProfitPerGlass.toFixed(2)}`,
+            `Prezzo Consigliato (Target ${targetFcPct}%): € ${recommendedGrossPrice.toFixed(2)}`
+          ].join('\n');
+        } catch (err) {
+          console.error('Errore recalcCost:', err);
+        }
+      }
+
+      // =================================================================
+      // TAB 3: SCIROPPI, BRIX & ACIDIFICAZIONE SUCCHI
+      // =================================================================
+      function recalcSyrup() {
+        try {
+          const type = document.getElementById('syrupType').value;
+          const baseWeight = Math.max(10, parseFloat(document.getElementById('syrupBaseWeight').value) || 500);
+          const box = document.getElementById('syrupResultBox');
+
+          let lines = [];
+          if (type === 'simple11') {
+            lines = [
+              `• Zucchero Semolato / Bianco: <strong>${baseWeight.toFixed(0)} g</strong>`,
+              `• Acqua Calda / Filtrata: <strong>${baseWeight.toFixed(0)} g</strong> (${baseWeight.toFixed(0)} ml)`,
+              `• Resa indicativa: <strong>~${(baseWeight * 1.62).toFixed(0)} ml</strong> a ~50° Brix`
+            ];
+            lastSyrupText = `Sciroppo Semplice 1:1 (50° Brix): ${baseWeight}g zucchero + ${baseWeight}g acqua.`;
+          } else if (type === 'rich21') {
+            const waterG = baseWeight / 2;
+            lines = [
+              `• Zucchero Semolato: <strong>${baseWeight.toFixed(0)} g</strong>`,
+              `• Acqua Calda: <strong>${waterG.toFixed(0)} g</strong> (${waterG.toFixed(0)} ml)`,
+              `• Resa indicativa: <strong>~${(baseWeight * 1.15).toFixed(0)} ml</strong> a ~66° Brix (lunga durata)`
+            ];
+            lastSyrupText = `Rich Syrup 2:1 (66° Brix): ${baseWeight}g zucchero + ${waterG}g acqua.`;
+          } else if (type === 'honey31') {
+            const waterG = baseWeight / 3;
+            lines = [
+              `• Miele Liquido: <strong>${baseWeight.toFixed(0)} g</strong>`,
+              `• Acqua Calda: <strong>${waterG.toFixed(1)} g</strong> (${waterG.toFixed(1)} ml)`,
+              `• Sciogli dolcemente a bagnomaria senza far bollire il miele`
+            ];
+            lastSyrupText = `Sciroppo Miele 3:1: ${baseWeight}g miele + ${waterG.toFixed(1)}g acqua calda.`;
+          } else if (type === 'oleo') {
+            const peelG = Math.round(baseWeight * 0.25);
+            lines = [
+              `• Zucchero: <strong>${baseWeight.toFixed(0)} g</strong>`,
+              `• Scorze Agrumi (senza albedo bianco): <strong>${peelG} g</strong>`,
+              `• Riposo 6–12h a temperatura ambiente, poi filtra e unisci succo/acqua se desiderato`
+            ];
+            lastSyrupText = `Oleo-Saccharum: ${baseWeight}g zucchero + ${peelG}g scorze agrumi.`;
+          } else {
+            const sugarG = Math.round(baseWeight * 0.65);
+            const peelG = Math.round(baseWeight * 0.12);
+            lines = [
+              `• Succo Fresco: <strong>${baseWeight.toFixed(0)} g</strong>`,
+              `• Zucchero: <strong>${sugarG} g</strong>`,
+              `• Scorze Agrumi: <strong>${peelG} g</strong>`,
+              `• Miscela fino a completo scioglimento dello zucchero e filtra`
+            ];
+            lastSyrupText = `Cordiale Agrumi: ${baseWeight}g succo + ${sugarG}g zucchero + ${peelG}g scorze.`;
+          }
+
+          box.innerHTML = lines.map(l => `<p class="text-sm text-ink">${l}</p>`).join('');
+        } catch (err) {
+          console.error('Errore recalcSyrup:', err);
+        }
+      }
+
+      function recalcAcid() {
+        try {
+          const preset = document.getElementById('acidJuicePreset').value;
+          const customRow = document.getElementById('customAcidRow');
+          if (preset === 'custom') {
+            customRow.classList.remove('hidden');
+          } else {
+            customRow.classList.add('hidden');
+          }
+
+          const presetMap = {
+            orange: 0.8,
+            pineapple: 0.9,
+            grapefruit: 1.5,
+            apple: 0.5
+          };
+
+          const startPct = preset === 'custom'
+            ? Math.max(0, Math.min(5.9, parseFloat(document.getElementById('acidStartManual').value) || 0.8))
+            : (presetMap[preset] || 0.8);
+
+          const juiceMl = Math.max(10, parseFloat(document.getElementById('acidJuiceMl').value) || 500);
+          const targetPct = Math.max(startPct + 0.1, parseFloat(document.getElementById('acidTargetLevel').value) || 6.0);
+
+          const deltaPct = Math.max(0, targetPct - startPct);
+          const totalAcidGrams = (juiceMl * deltaPct) / 100;
+          // Blend bilanciato 70% Acido Citrico + 30% Acido Malico per profilo agrumato rotondo
+          const citricGrams = totalAcidGrams * 0.7;
+          const malicGrams = totalAcidGrams * 0.3;
+
+          const box = document.getElementById('acidResultBox');
+          box.innerHTML = `
+            <p class="text-sm text-ink">• Acidità naturale stimata: <strong>${startPct.toFixed(1)}%</strong> → Target: <strong>${targetPct.toFixed(1)}%</strong> (+${deltaPct.toFixed(1)}%)</p>
+            <p class="text-sm text-ink">• Acido Citrico (70%): <strong>${citricGrams.toFixed(2)} g</strong></p>
+            <p class="text-sm text-ink">• Acido Malico (30%): <strong>${malicGrams.toFixed(2)} g</strong></p>
+            <p class="text-xs text-ink-muted italic">Totale acidi da sciogliere in ${juiceMl} ml di succo: ${totalAcidGrams.toFixed(2)} g.</p>
+          `;
+
+          lastAcidText = `Acidificazione ${juiceMl} ml succo (${startPct}% -> ${targetPct}%): Acido Citrico ${citricGrams.toFixed(2)}g + Acido Malico ${malicGrams.toFixed(2)}g.`;
+        } catch (err) {
+          console.error('Errore recalcAcid:', err);
+        }
+      }
+
+      // =================================================================
+      // TAB 4: CONVERTITORE UNITÀ & ABV REALE NEL BICCHIERE
+      // =================================================================
+      function recalcConverter() {
+        try {
+          const val = Math.max(0, parseFloat(document.getElementById('convInputVal').value) || 0);
+          const unit = document.getElementById('convInputUnit').value;
+          const ml = toMl(val, unit);
+
+          const items = [
+            { label: 'Millilitri (ml)', value: `${ml.toFixed(1)} ml` },
+            { label: 'Centilitri (cl)', value: `${(ml / 10).toFixed(2)} cl` },
+            { label: 'Once US (oz)', value: `${(ml / 29.5735).toFixed(2)} oz` },
+            { label: 'Barspoon (5 ml)', value: `${(ml / 5).toFixed(1)} bsp` },
+            { label: 'Dash (~0.9 ml)', value: `${(ml / 0.9).toFixed(1)} dash` }
+          ];
+
+          const grid = document.getElementById('convResultsGrid');
+          grid.innerHTML = items.map(it => `
+            <div class="bg-parchment rounded px-3 py-2 border border-brass-dark/35 flex items-center justify-between text-sm">
+              <span class="text-ink-soft font-semibold">${it.label}</span>
+              <span class="font-extrabold text-ink">${it.value}</span>
+            </div>
+          `).join('');
+        } catch (err) {
+          console.error('Errore recalcConverter:', err);
+        }
+      }
+
+      const abvListEl = document.getElementById('abvIngredientsList');
+
+      function addAbvRow(name = '', ml = 30, abv = 40) {
+        const row = document.createElement('div');
+        row.className = 'abv-ing-row grid grid-cols-12 gap-2 items-center';
+        row.innerHTML = `
+          <input type="text" value="${escapeHtml(name)}" placeholder="Ingrediente" class="a-name vintage-input col-span-5 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <input type="number" value="${ml}" min="0" step="1" class="a-ml vintage-input col-span-3 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <input type="number" value="${abv}" min="0" max="96" step="0.5" class="a-abv vintage-input col-span-3 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <button type="button" class="a-del col-span-1 text-oxblood hover:bg-oxblood/10 rounded py-1 font-bold text-xs cursor-pointer">✕</button>
+        `;
+
+        row.querySelector('.a-del').addEventListener('click', () => {
+          row.remove();
+          recalcAbv();
+        });
+        row.querySelectorAll('input').forEach(el => {
+          el.addEventListener('input', recalcAbv);
+        });
+
+        abvListEl.appendChild(row);
+      }
+
+      function recalcAbv() {
+        try {
+          let preVolMl = 0;
+          let pureAlcMl = 0;
+
+          document.querySelectorAll('.abv-ing-row').forEach(r => {
+            const ml = Math.max(0, parseFloat(r.querySelector('.a-ml').value) || 0);
+            const abv = Math.max(0, Math.min(100, parseFloat(r.querySelector('.a-abv').value) || 0));
+            preVolMl += ml;
+            pureAlcMl += ml * (abv / 100);
+          });
+
+          const dilutionPct = Math.max(0, parseFloat(document.getElementById('abvDilutionSelect').value) || 0);
+          const postVolMl = preVolMl * (1 + dilutionPct / 100);
+          const finalAbv = postVolMl > 0 ? (pureAlcMl / postVolMl) * 100 : 0;
+          const pureGrams = pureAlcMl * 0.789;
+
+          document.getElementById('abvPreVol').textContent = `${preVolMl.toFixed(0)} ml`;
+          document.getElementById('abvPostVol').textContent = `${postVolMl.toFixed(1)} ml`;
+          document.getElementById('abvPureGrams').textContent = `${pureGrams.toFixed(1)} g`;
+          document.getElementById('abvFinalPercent').textContent = `${finalAbv.toFixed(1)}%`;
+        } catch (err) {
+          console.error('Errore recalcAbv:', err);
+        }
+      }
+
+      // =================================================================
+      // TAB 5: GENERATORE "SVUOTA-BOTTIGLIERA"
+      // =================================================================
+      function generateLeftoverCocktails() {
+        try {
+          const base = document.getElementById('loBase').value;
+          const mod = document.getElementById('loModifier').value;
+          const acid = document.getElementById('loAcid').value;
+          const sweet = document.getElementById('loSweet').value;
+          const extra = (document.getElementById('loCustomNote').value || '').trim();
+
+          const modLine = mod !== 'Nessuno' ? `${mod}: 20 ml` : `${base} extra: 15 ml`;
+          const extraNote = extra ? ` + tocco di ${extra}` : '';
+
+          const proposals = [
+            {
+              title: `${base} Sour Bilanciato`,
+              tech: 'Shake & Double Strain',
+              glass: 'Coppa Cocktail o Tumbler Basso',
+              garnish: `${acid.replace('Succo di ', 'Scorza/fetta di ')}${extraNote}`,
+              spec: [
+                `${base}: 50 ml`,
+                mod !== 'Nessuno' ? `${mod}: 15 ml` : null,
+                `${acid}: 25 ml`,
+                `${sweet}: 15 ml`
+              ].filter(Boolean)
+            },
+            {
+              title: `${base} Highball Rinfrescante`,
+              tech: 'Build con ghiaccio e Stir',
+              glass: 'Tumbler Alto (Highball)',
+              garnish: `Erbe fresche o agrume${extraNote}`,
+              spec: [
+                `${base}: 45 ml`,
+                modLine,
+                `${acid}: 15 ml`,
+                `${sweet}: 10 ml`,
+                'Soda / Ginger Beer: a colmare (~90 ml)'
+              ]
+            },
+            {
+              title: `1862 ${base} Stirred Twist`,
+              tech: 'Stir su ghiaccio cristallino',
+              glass: 'Old Fashioned o Nick & Nora',
+              garnish: `Scorza espressa${extraNote}`,
+              spec: [
+                `${base}: 50 ml`,
+                mod !== 'Nessuno' ? `${mod}: 25 ml` : `${sweet}: 10 ml`,
+                'Aromatic Bitters: 2 dash'
+              ]
+            },
+            {
+              title: `Botanical ${base} Smash`,
+              tech: 'Shake energico & Strain su ghiaccio',
+              glass: 'Tumbler Basso con ghiaccio tritato',
+              garnish: `Ciuffo aromatico${extraNote}`,
+              spec: [
+                `${base}: 50 ml`,
+                `${acid}: 20 ml`,
+                `${sweet}: 15 ml`,
+                mod !== 'Nessuno' ? `${mod}: 10 ml` : 'Foglie fresche / spezia: 6-8 pz'
+              ]
+            }
+          ];
+
+          const grid = document.getElementById('leftoverCardsGrid');
+          grid.innerHTML = '';
+
+          proposals.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'vintage-subcard rounded-lg p-4 flex flex-col justify-between gap-3';
+            card.innerHTML = `
+              <div class="space-y-2">
+                <span class="text-[10px] font-display font-bold uppercase tracking-wider text-brass-deep">Proposta Anti-Spreco</span>
+                <h3 class="font-display text-lg font-bold text-ink">${escapeHtml(p.title)}</h3>
+                <ul class="bg-parchment rounded p-2.5 border border-brass-dark/30 space-y-1 text-sm">
+                  ${p.spec.map(s => `<li class="text-ink font-semibold">• ${escapeHtml(s)}</li>`).join('')}
+                </ul>
+                <p class="text-xs text-ink-soft"><strong>Tecnica:</strong> ${escapeHtml(p.tech)} • <strong>Bicchiere:</strong> ${escapeHtml(p.glass)}</p>
+                <p class="text-xs text-ink-soft"><strong>Garnish:</strong> ${escapeHtml(p.garnish)}</p>
+              </div>
+              <button type="button" class="btn-copy-lo w-full py-2 rounded text-xs font-bold brass-btn cursor-pointer">📋 Copia Ricetta</button>
+            `;
+
+            const plain = [
+              p.title.toUpperCase(),
+              ...p.spec.map(s => `- ${s}`),
+              `Tecnica: ${p.tech}`,
+              `Bicchiere: ${p.glass}`,
+              `Garnish: ${p.garnish}`
+            ].join('\n');
+
+            card.querySelector('.btn-copy-lo').addEventListener('click', () => copyToClipboard(plain));
+            grid.appendChild(card);
+          });
+        } catch (err) {
+          console.error('Errore generateLeftoverCocktails:', err);
+        }
+      }
+
+      // =================================================================
+      // TAB 6: ARCHIVIO COMPLETO 102 COCKTAIL IBA
+      // =================================================================
+      const categoryLabels = {
+        unforgettables: 'The Unforgettables',
+        contemporary: 'Contemporary Classics',
+        newera: 'New Era Drinks',
+        signature: 'Cocktail Signature'
+      };
+
+      function loadRecipeIntoBatch(title, specItems) {
+        document.getElementById('batchDrinkName').value = title;
+        batchListEl.innerHTML = '';
+        const mult = state.ibaMultiplier || 1;
+        specItems.forEach(item => {
+          const scaledMl = Math.round((item.ml * mult) * 10) / 10;
+          if (scaledMl > 0) {
+            addBatchRow(item.ing, scaledMl, 'ml');
+          }
+        });
+        recalcBatch();
+        switchTab('batch');
+        showToast(`"${title}" caricato in Pre-Batch!`, '🍾');
+      }
+
+      function renderIbaArchive() {
+        const query = (document.getElementById('ibaSearchInput').value || '').trim().toLowerCase();
+        const catFilter = document.getElementById('ibaCategoryFilter').value;
+        const mult = state.ibaMultiplier || 1;
+
+        const signatureEntries = state.signatures.map(sig => ({
+          id: `sig-${sig.id}`,
+          isSignature: true,
+          rawSig: sig,
+          name: sig.name,
+          cat: 'signature',
+          glass: sig.glass || 'Coppa / Bicchiere da Servizio',
+          tech: sig.technique || 'Stir / Shake',
+          garnish: sig.garnish || 'Garnish personalizzata',
+          notes: sig.notes || '',
+          menuPrice: sig.menuPrice || 0,
+          spec: (sig.ingredients || []).map(x => ({ ing: x.name, ml: parseFloat(x.ml) || 0, role: x.role || 'Voce' }))
+        }));
+
+        let combined = [];
+        if (catFilter === 'signature') {
+          combined = signatureEntries;
+        } else if (catFilter === 'all') {
+          combined = [...signatureEntries, ...IBA_COCKTAILS];
+        } else {
+          combined = IBA_COCKTAILS.filter(c => c.cat === catFilter);
+        }
+
+        if (query) {
+          combined = combined.filter(c => {
+            const inName = c.name.toLowerCase().includes(query);
+            const inGlass = (c.glass || '').toLowerCase().includes(query);
+            const inSpec = (c.spec || []).some(s => s.ing.toLowerCase().includes(query));
+            return inName || inGlass || inSpec;
+          });
+        }
+
+        document.getElementById('ibaResultsCount').textContent = `${combined.length} Ricette Visualizzate (${IBA_COCKTAILS.length} IBA + ${state.signatures.length} Signature)`;
+        document.getElementById('ibaActiveMultBadge').textContent = `Scala: ${mult}x`;
+
+        const grid = document.getElementById('ibaCardsGrid');
+        if (combined.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full vintage-subcard rounded-lg p-6 text-center space-y-2">
+              <p class="font-display font-bold text-ink">Nessun cocktail trovato con questo filtro.</p>
+              <p class="text-sm text-ink-soft">Prova a cancellare la ricerca oppure crea una nuova ricetta con il pulsante <strong>Cocktail Signature</strong>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = '';
+        combined.forEach(item => {
+          const specRowsHtml = item.spec.map(s => {
+            const scaled = Math.round((s.ml * mult) * 10) / 10;
+            const doseLabel = scaled > 0 ? `${scaled} ml` : (s.role || 'Garnish/Dash');
+            return `
+              <li class="flex items-baseline justify-between gap-2 text-sm py-0.5 border-b border-brass-dark/15 last:border-0">
+                <span class="text-ink font-semibold">${escapeHtml(s.ing)}</span>
+                <span class="font-bold text-brass-deep shrink-0">${doseLabel}</span>
+              </li>
+            `;
+          }).join('');
+
+          const copyPlain = [
+            `${item.name.toUpperCase()} (${mult}x)`,
+            `Categoria: ${categoryLabels[item.cat] || item.cat}`,
+            ...item.spec.map(s => `- ${s.ing}: ${Math.round((s.ml * mult) * 10) / 10} ml`),
+            `Tecnica: ${item.tech}`,
+            `Bicchiere: ${item.glass}`,
+            `Garnish: ${item.garnish}`,
+            item.notes ? `Note: ${item.notes}` : ''
+          ].filter(Boolean).join('\n');
+
+          const card = document.createElement('article');
+          card.className = `vintage-subcard rounded-lg p-4 flex flex-col justify-between gap-3 ${item.isSignature ? 'border-2 border-ink' : ''}`;
+          card.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-display font-bold uppercase tracking-wider px-2 py-0.5 rounded ${item.isSignature ? 'bg-ink text-parchment-light' : 'bg-parchment text-brass-deep border border-brass-dark/40'}">
+                  ${item.isSignature ? '✦ Signature' : `#${item.id} • ${categoryLabels[item.cat]}`}
+                </span>
+                ${item.menuPrice ? `<span class="text-xs font-bold text-sage">€ ${Number(item.menuPrice).toFixed(2)}</span>` : ''}
+              </div>
+
+              <h3 class="font-display text-lg font-bold text-ink leading-snug">${escapeHtml(item.name)}</h3>
+
+              <ul class="bg-parchment/80 rounded p-2.5 border border-brass-dark/30 space-y-1">
+                ${specRowsHtml}
+              </ul>
+
+              <div class="text-xs text-ink-soft space-y-0.5">
+                <p><strong>Tecnica:</strong> ${escapeHtml(item.tech)}</p>
+                <p><strong>Bicchiere:</strong> ${escapeHtml(item.glass)}</p>
+                <p><strong>Garnish:</strong> ${escapeHtml(item.garnish)}</p>
+                ${item.notes ? `<p class="italic text-ink-muted pt-0.5">"${escapeHtml(item.notes)}"</p>` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-brass-dark/25">
+              <button type="button" class="btn-iba-copy py-1.5 px-2 rounded text-[11px] font-bold brass-btn cursor-pointer">📋 Copia</button>
+              <button type="button" class="btn-iba-batch py-1.5 px-2 rounded text-[11px] font-bold ink-btn cursor-pointer">🍾 Batch</button>
+              ${item.isSignature
+                ? `<button type="button" class="btn-iba-edit py-1.5 px-2 rounded text-[11px] font-bold border border-ink bg-parchment hover:bg-parchment-dark text-ink cursor-pointer">✏️ Modifica</button>`
+                : `<button type="button" class="btn-iba-clone py-1.5 px-2 rounded text-[11px] font-bold border border-ink bg-parchment hover:bg-parchment-dark text-ink cursor-pointer">⚗️ Twist</button>`
+              }
+            </div>
+          `;
+
+          card.querySelector('.btn-iba-copy').addEventListener('click', () => copyToClipboard(copyPlain));
+          card.querySelector('.btn-iba-batch').addEventListener('click', () => loadRecipeIntoBatch(item.name, item.spec));
+
+          if (item.isSignature) {
+            card.querySelector('.btn-iba-edit').addEventListener('click', () => openSignatureModal(item.rawSig));
+          } else {
+            card.querySelector('.btn-iba-clone').addEventListener('click', () => {
+              openSignatureModal({
+                id: '',
+                name: `${item.name} Twist`,
+                baseSpirit: item.spec[0] ? item.spec[0].ing : '',
+                technique: item.tech,
+                glass: item.glass,
+                garnish: item.garnish,
+                menuPrice: 12,
+                notes: `Variante Signature ispirata a ${item.name} IBA.`,
+                ingredients: item.spec.map(s => ({ name: s.ing, role: 'Ingrediente', ml: s.ml, cost: 0 }))
+              });
+            });
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      // =================================================================
+      // COCKTAIL SIGNATURE: EDITOR, LOCALSTORAGE & ANTEPRIMA LIVE
+      // =================================================================
+      const sigModal = document.getElementById('signatureModal');
+      const sigIngContainer = document.getElementById('sigIngredientsContainer');
+
+      function loadSignaturesFromStorage() {
+        try {
+          const raw = localStorage.getItem(SIGNATURE_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.signatures = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Errore lettura localStorage Signature:', err);
+        }
+
+        // Esempio iniziale modificabile o eliminabile dall'utente
+        state.signatures = [
+          {
+            id: 'demo-1',
+            name: 'Oro del Professore 1862',
+            baseSpirit: 'Mezcal & Vermouth Rosso',
+            technique: 'Stir & Strain (Mescolato con ghiaccio)',
+            glass: 'Tumbler Basso con cubo cristallino',
+            garnish: 'Scorza d\'arancia bruciata e sale affumicato',
+            menuPrice: 13.0,
+            notes: 'Bilanciamento affumicato-speziato con leggera nota erbacea.',
+            ingredients: [
+              { name: 'Mezcal Espadín', role: 'Base Alcolica', ml: 35, cost: 28 },
+              { name: 'Vermouth Rosso di Torino', role: 'Modificatore', ml: 25, cost: 18 },
+              { name: 'Bitter Campari', role: 'Amaro / Bitter', ml: 15, cost: 16 },
+              { name: 'Sciroppo di Miele', role: 'Dolcificante', ml: 7.5, cost: 12 }
+            ]
+          },
+          {
+            id: 'gemini-1862',
+            name: 'Il Lume d’Ottone 1862',
+            baseSpirit: 'Gin Botanico & Chartreuse Gialla',
+            technique: 'Shake & Fine Strain (Shakerato & Double Strain)',
+            glass: 'Coppa Nick & Nora ben raffreddata',
+            garnish: 'Scorza di limone espressa e rametto di timo limonato',
+            menuPrice: 14.0,
+            notes: 'Ricetta della casa: freschezza agrumata e balsamica, chiusura erbacea e leggermente mielata.',
+            ingredients: [
+              { name: 'Gin Botanico', role: 'Base Alcolica', ml: 45, cost: 24 },
+              { name: 'Chartreuse Gialla', role: 'Modificatore', ml: 15, cost: 42 },
+              { name: 'Succo di Limone Fresco', role: 'Agrume / Acido', ml: 20, cost: 4 },
+              { name: 'Sciroppo di Miele & Camomilla', role: 'Dolcificante', ml: 12.5, cost: 14 },
+              { name: 'Orange Bitters', role: 'Amaro / Bitter', ml: 1.5, cost: 15 }
+            ]
+          }
+        ];
+        saveSignaturesToStorage();
+      }
+
+      function saveSignaturesToStorage() {
+        try {
+          localStorage.setItem(SIGNATURE_STORAGE_KEY, JSON.stringify(state.signatures));
+        } catch (err) {
+          console.error('Errore salvataggio localStorage Signature:', err);
+        }
+      }
+
+      function addSignatureIngredientRow(data = {}) {
+        const name = data.name || '';
+        const role = data.role || 'Ingrediente';
+        const ml = data.ml !== undefined ? data.ml : 30;
+        const cost = data.cost !== undefined ? data.cost : 0;
+
+        const row = document.createElement('div');
+        row.className = 'sig-ing-row grid grid-cols-12 gap-1.5 items-center';
+        row.innerHTML = `
+          <input type="text" value="${escapeHtml(name)}" placeholder="Es. Gin Botanico" class="s-name vintage-input col-span-5 rounded px-2 py-1.5 text-xs sm:text-sm">
+          <select class="s-role vintage-input col-span-3 rounded px-1.5 py-1.5 text-xs cursor-pointer">
+            <option value="Base Alcolica" ${role === 'Base Alcolica' ? 'selected' : ''}>Base</option>
+            <option value="Modificatore" ${role === 'Modificatore' ? 'selected' : ''}>Liquore/Mod.</option>
+            <option value="Amaro / Bitter" ${role === 'Amaro / Bitter' ? 'selected' : ''}>Amaro/Bitter</option>
+            <option value="Agrume / Acido" ${role === 'Agrume / Acido' ? 'selected' : ''}>Agrume/Acido</option>
+            <option value="Dolcificante" ${role === 'Dolcificante' ? 'selected' : ''}>Sciroppo/Dolce</option>
+            <option value="Top / Soda" ${role === 'Top / Soda' ? 'selected' : ''}>Top/Soda</option>
+            <option value="Garnish" ${role === 'Garnish' ? 'selected' : ''}>Garnish</option>
+            <option value="Ingrediente" ${role === 'Ingrediente' ? 'selected' : ''}>Altro</option>
+          </select>
+          <input type="number" value="${ml}" min="0" step="0.5" class="s-ml vintage-input col-span-2 rounded px-1.5 py-1.5 text-xs sm:text-sm">
+          <input type="number" value="${cost}" min="0" step="0.5" placeholder="€" class="s-cost vintage-input col-span-1 rounded px-1 py-1.5 text-xs">
+          <button type="button" class="s-del col-span-1 text-oxblood hover:bg-oxblood/10 rounded py-1 font-bold text-xs cursor-pointer">✕</button>
+        `;
+
+        row.querySelector('.s-del').addEventListener('click', () => {
+          row.remove();
+          updateSignatureLivePreview();
+        });
+        row.querySelectorAll('input, select').forEach(el => {
+          el.addEventListener('input', updateSignatureLivePreview);
+          el.addEventListener('change', updateSignatureLivePreview);
+        });
+
+        sigIngContainer.appendChild(row);
+        updateSignatureLivePreview();
+      }
+
+      function collectSignatureFormData() {
+        const id = document.getElementById('sigEditId').value || `sig-${Date.now()}`;
+        const name = document.getElementById('sigName').value.trim() || 'Cocktail Signature Senza Nome';
+        const baseSpirit = document.getElementById('sigBaseSpirit').value.trim();
+        const technique = document.getElementById('sigTechnique').value;
+        const glass = document.getElementById('sigGlass').value.trim() || 'Coppa Cocktail';
+        const garnish = document.getElementById('sigGarnish').value.trim() || 'Scorza d\'agrume';
+        const menuPrice = parseFloat(document.getElementById('sigMenuPrice').value) || 0;
+        const notes = document.getElementById('sigNotes').value.trim();
+
+        const ingredients = [];
+        document.querySelectorAll('.sig-ing-row').forEach(r => {
+          const ingName = r.querySelector('.s-name').value.trim();
+          const role = r.querySelector('.s-role').value;
+          const ml = parseFloat(r.querySelector('.s-ml').value) || 0;
+          const bCost = parseFloat(r.querySelector('.s-cost').value) || 0;
+          if (ingName || ml > 0) {
+            ingredients.push({
+              name: ingName || role,
+              role,
+              ml,
+              cost: bCost
+            });
+          }
+        });
+
+        return { id, name, baseSpirit, technique, glass, garnish, menuPrice, notes, ingredients };
+      }
+
+      function formatSignaturePlainText(data) {
+        const totalMl = data.ingredients.reduce((acc, item) => acc + (parseFloat(item.ml) || 0), 0);
+        const lines = [
+          `✦ COCKTAIL SIGNATURE: ${data.name.toUpperCase()} ✦`,
+          data.baseSpirit ? `Famiglia / Base: ${data.baseSpirit}` : '',
+          `----------------------------------------`,
+          ...data.ingredients.map(i => `• [${i.role}] ${i.name}: ${i.ml} ml`),
+          `Volume Totale Liquidi: ${totalMl.toFixed(1)} ml`,
+          `Tecnica: ${data.technique}`,
+          `Bicchiere: ${data.glass}`,
+          `Garnish: ${data.garnish}`,
+          data.menuPrice > 0 ? `Prezzo Menu: € ${data.menuPrice.toFixed(2)}` : '',
+          data.notes ? `Note: ${data.notes}` : ''
+        ].filter(Boolean);
+        return lines.join('\n');
+      }
+
+      function updateSignatureLivePreview() {
+        const data = collectSignatureFormData();
+        const totalMl = data.ingredients.reduce((acc, item) => acc + (parseFloat(item.ml) || 0), 0);
+        const previewEl = document.getElementById('sigLivePreview');
+
+        const itemsHtml = data.ingredients.length
+          ? data.ingredients.map(i => `<li class="flex justify-between text-xs sm:text-sm"><span><strong>[${escapeHtml(i.role)}]</strong> ${escapeHtml(i.name)}</span><span class="font-bold">${i.ml} ml</span></li>`).join('')
+          : `<li class="text-xs italic text-ink-muted">Aggiungi almeno una voce alla ricetta...</li>`;
+
+        previewEl.innerHTML = `
+          <div class="flex items-start justify-between gap-2 border-b border-brass-dark/30 pb-1.5">
+            <div>
+              <h4 class="font-display font-bold text-base text-ink">${escapeHtml(data.name)}</h4>
+              ${data.baseSpirit ? `<p class="text-xs italic text-brass-deep font-semibold">${escapeHtml(data.baseSpirit)}</p>` : ''}
+            </div>
+            ${data.menuPrice > 0 ? `<span class="px-2 py-0.5 rounded bg-ink text-parchment-light text-xs font-bold">€ ${data.menuPrice.toFixed(2)}</span>` : ''}
+          </div>
+          <ul class="space-y-1 py-1">${itemsHtml}</ul>
+          <div class="text-xs text-ink-soft border-t border-brass-dark/30 pt-1.5 space-y-0.5">
+            <p><strong>Totale ml:</strong> ${totalMl.toFixed(1)} ml • <strong>Tecnica:</strong> ${escapeHtml(data.technique)}</p>
+            <p><strong>Bicchiere:</strong> ${escapeHtml(data.glass)} • <strong>Garnish:</strong> ${escapeHtml(data.garnish)}</p>
+            ${data.notes ? `<p class="italic text-ink-muted">"${escapeHtml(data.notes)}"</p>` : ''}
+          </div>
+        `;
+      }
+
+      function renderSavedSignaturesList() {
+        const listEl = document.getElementById('sigSavedList');
+        document.getElementById('sigSavedCount').textContent = state.signatures.length;
+
+        if (!state.signatures.length) {
+          listEl.innerHTML = `<p class="text-xs italic text-ink-muted">Nessun Cocktail Signature salvato ancora. Compila il form a sinistra e clicca "Salva Cocktail Signature".</p>`;
+          return;
+        }
+
+        listEl.innerHTML = '';
+        state.signatures.forEach(sig => {
+          const item = document.createElement('div');
+          item.className = 'bg-parchment border border-brass-dark/40 rounded p-2.5 flex items-center justify-between gap-2';
+          item.innerHTML = `
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-ink truncate">${escapeHtml(sig.name)}</p>
+              <p class="text-[11px] text-ink-muted truncate">${(sig.ingredients || []).length} voci • ${escapeHtml(sig.glass || '')}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="sig-load-btn px-2 py-1 rounded text-[11px] font-bold brass-btn cursor-pointer">Modifica</button>
+              <button type="button" class="sig-del-btn px-2 py-1 rounded text-[11px] font-bold text-oxblood border border-oxblood/40 hover:bg-oxblood/10 cursor-pointer">✕</button>
+            </div>
+          `;
+
+          item.querySelector('.sig-load-btn').addEventListener('click', () => openSignatureModal(sig));
+          item.querySelector('.sig-del-btn').addEventListener('click', () => {
+            state.signatures = state.signatures.filter(x => x.id !== sig.id);
+            saveSignaturesToStorage();
+            renderSavedSignaturesList();
+            renderIbaArchive();
+            showToast('Signature eliminato.', '🗑️');
+          });
+          listEl.appendChild(item);
+        });
+      }
+
+      function resetSignatureForm() {
+        document.getElementById('sigEditId').value = '';
+        document.getElementById('sigName').value = '';
+        document.getElementById('sigBaseSpirit').value = '';
+        document.getElementById('sigTechnique').selectedIndex = 0;
+        document.getElementById('sigGlass').value = 'Coppa Cocktail';
+        document.getElementById('sigGarnish').value = 'Scorza d\'agrume';
+        document.getElementById('sigMenuPrice').value = '12.00';
+        document.getElementById('sigNotes').value = '';
+        sigIngContainer.innerHTML = '';
+        addSignatureIngredientRow({ name: '', role: 'Base Alcolica', ml: 45, cost: 20 });
+        addSignatureIngredientRow({ name: '', role: 'Modificatore', ml: 20, cost: 15 });
+        addSignatureIngredientRow({ name: '', role: 'Agrume / Acido', ml: 15, cost: 0 });
+        updateSignatureLivePreview();
+      }
+
+      function openSignatureModal(existingData = null) {
+        if (existingData) {
+          document.getElementById('sigEditId').value = existingData.id || '';
+          document.getElementById('sigName').value = existingData.name || '';
+          document.getElementById('sigBaseSpirit').value = existingData.baseSpirit || '';
+          document.getElementById('sigTechnique').value = existingData.technique || 'Stir & Strain (Mescolato con ghiaccio)';
+          document.getElementById('sigGlass').value = existingData.glass || 'Coppa Cocktail';
+          document.getElementById('sigGarnish').value = existingData.garnish || '';
+          document.getElementById('sigMenuPrice').value = existingData.menuPrice || 12;
+          document.getElementById('sigNotes').value = existingData.notes || '';
+          sigIngContainer.innerHTML = '';
+          (existingData.ingredients || []).forEach(ing => addSignatureIngredientRow(ing));
+          if (!(existingData.ingredients || []).length) {
+            addSignatureIngredientRow();
+          }
+          updateSignatureLivePreview();
+        } else if (!sigIngContainer.children.length) {
+          resetSignatureForm();
+        }
+        renderSavedSignaturesList();
+        sigModal.classList.remove('hidden');
+        sigModal.classList.add('flex');
+      }
+
+      function closeSignatureModal() {
+        sigModal.classList.add('hidden');
+        sigModal.classList.remove('flex');
+      }
+
+      // =================================================================
+      // NAVIGAZIONE TAB, LINGUA, MODALE E DOWNLOAD HTML
+      // =================================================================
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          if (btn.dataset.tab === tabId) {
+            btn.className = btn.className.replace('tab-btn-inactive', 'tab-btn-active');
+          } else {
+            btn.className = btn.className.replace('tab-btn-active', 'tab-btn-inactive');
+          }
+        });
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        const dict = i18n[lang];
+
+        document.getElementById('langIT').className = lang === 'it'
+          ? 'px-2.5 py-1 text-xs font-display font-bold bg-ink text-parchment-light cursor-pointer'
+          : 'px-2.5 py-1 text-xs font-display font-bold text-ink hover:bg-parchment-dark cursor-pointer';
+
+        document.getElementById('langEN').className = lang === 'en'
+          ? 'px-2.5 py-1 text-xs font-display font-bold bg-ink text-parchment-light cursor-pointer'
+          : 'px-2.5 py-1 text-xs font-display font-bold text-ink hover:bg-parchment-dark cursor-pointer';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+
+        document.getElementById('modalBodyContent').innerHTML = dict.modalHtml;
+        recalcCost();
+      }
+
+      function exportStandaloneHtml() {
+        const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'jerry-thomas-bar-suite-1862-digital-creator-lab.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(i18n[state.lang].toastDownloaded, '✒️');
+      }
+
+      // Event Listeners Globali
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Tab 1 Listeners
+      document.getElementById('btnAddBatchRow').addEventListener('click', () => {
+        addBatchRow('', 30, 'ml', true);
+        recalcBatch();
+      });
+      batchDrinkNameInput.addEventListener('focus', () => openBatchIbaDropdown(''));
+      batchDrinkNameInput.addEventListener('input', (e) => openBatchIbaDropdown(e.target.value));
+      document.getElementById('btnToggleIbaDropdown').addEventListener('click', () => {
+        if (batchIbaDropdownEl.classList.contains('hidden')) {
+          openBatchIbaDropdown('');
+        } else {
+          closeBatchIbaDropdown();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#batchDrinkName') && !e.target.closest('#batchIbaDropdown') && !e.target.closest('#btnToggleIbaDropdown')) {
+          closeBatchIbaDropdown();
+        }
+      });
+      document.querySelectorAll('.batch-preset').forEach(btn => {
+        btn.addEventListener('click', () => loadBatchPreset(btn.dataset.preset));
+      });
+      ['batchDrinkName', 'batchBottleSize', 'batchCustomSize', 'batchBottleCount', 'batchDilutionValue'].forEach(id => {
+        document.getElementById(id).addEventListener('input', recalcBatch);
+        document.getElementById(id).addEventListener('change', recalcBatch);
+      });
+      document.getElementById('batchDilutionPreset').addEventListener('change', (e) => {
+        if (e.target.value !== 'custom') {
+          document.getElementById('batchDilutionValue').value = e.target.value;
+        }
+        recalcBatch();
+      });
+      document.getElementById('btnCopyBatchLabel').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('batchLabelPreview').textContent);
+      });
+
+      // Tab 2 Listeners
+      document.getElementById('btnAddCostRow').addEventListener('click', () => {
+        addCostRow('', 15, 700, 30);
+        recalcCost();
+      });
+      ['costExtraGlass', 'costVatRate', 'costActualPrice', 'costTargetSlider'].forEach(id => {
+        document.getElementById(id).addEventListener('input', recalcCost);
+        document.getElementById(id).addEventListener('change', recalcCost);
+      });
+      document.getElementById('btnCopyCostSheet').addEventListener('click', () => copyToClipboard(lastCostSummaryText));
+
+      // Tab 3 Listeners
+      ['syrupType', 'syrupBaseWeight'].forEach(id => {
+        document.getElementById(id).addEventListener('input', recalcSyrup);
+        document.getElementById(id).addEventListener('change', recalcSyrup);
+      });
+      ['acidJuicePreset', 'acidJuiceMl', 'acidTargetLevel', 'acidStartManual'].forEach(id => {
+        document.getElementById(id).addEventListener('input', recalcAcid);
+        document.getElementById(id).addEventListener('change', recalcAcid);
+      });
+      document.getElementById('btnCopySyrup').addEventListener('click', () => copyToClipboard(lastSyrupText));
+      document.getElementById('btnCopyAcid').addEventListener('click', () => copyToClipboard(lastAcidText));
+
+      // Tab 4 Listeners
+      ['convInputVal', 'convInputUnit'].forEach(id => {
+        document.getElementById(id).addEventListener('input', recalcConverter);
+        document.getElementById(id).addEventListener('change', recalcConverter);
+      });
+      document.getElementById('btnAddAbvRow').addEventListener('click', () => {
+        addAbvRow('', 30, 0);
+        recalcAbv();
+      });
+      document.getElementById('abvDilutionSelect').addEventListener('change', recalcAbv);
+
+      // Tab 5 Listeners
+      document.getElementById('btnGenerateLeftover').addEventListener('click', generateLeftoverCocktails);
+      ['loBase', 'loModifier', 'loAcid', 'loSweet'].forEach(id => {
+        document.getElementById(id).addEventListener('change', generateLeftoverCocktails);
+      });
+
+      // Tab 6 (Archivio 102 IBA) Listeners
+      document.getElementById('ibaSearchInput').addEventListener('input', renderIbaArchive);
+      document.getElementById('ibaCategoryFilter').addEventListener('change', renderIbaArchive);
+      document.querySelectorAll('.mult-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ibaMultiplier = parseFloat(btn.dataset.mult) || 1;
+          document.querySelectorAll('.mult-btn').forEach(b => {
+            if (b === btn) {
+              b.className = 'mult-btn py-2 rounded text-xs font-bold border border-ink bg-ink text-parchment-light cursor-pointer';
+            } else {
+              b.className = 'mult-btn py-2 rounded text-xs font-bold border border-ink bg-parchment hover:bg-parchment-dark text-ink cursor-pointer';
+            }
+          });
+          renderIbaArchive();
+        });
+      });
+
+      // Cocktail Signature Listeners
+      document.getElementById('btnOpenSignature').addEventListener('click', () => openSignatureModal());
+      document.getElementById('btnNewSignatureFromTab').addEventListener('click', () => openSignatureModal());
+      document.getElementById('btnCloseSignature').addEventListener('click', closeSignatureModal);
+      sigModal.addEventListener('click', (e) => {
+        if (e.target === sigModal) closeSignatureModal();
+      });
+
+      document.getElementById('btnAddSigIng').addEventListener('click', () => addSignatureIngredientRow({ role: 'Ingrediente', ml: 15 }));
+      document.getElementById('btnAddSigGarnish').addEventListener('click', () => addSignatureIngredientRow({ name: 'Garnish / Dash', role: 'Garnish', ml: 0 }));
+      document.getElementById('btnResetSigForm').addEventListener('click', resetSignatureForm);
+
+      ['sigName', 'sigBaseSpirit', 'sigTechnique', 'sigGlass', 'sigGarnish', 'sigMenuPrice', 'sigNotes'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSignatureLivePreview);
+        document.getElementById(id).addEventListener('change', updateSignatureLivePreview);
+      });
+
+      document.getElementById('signatureForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = collectSignatureFormData();
+        const idx = state.signatures.findIndex(s => s.id === data.id);
+        if (idx >= 0) {
+          state.signatures[idx] = data;
+        } else {
+          state.signatures.unshift(data);
+        }
+        saveSignaturesToStorage();
+        renderSavedSignaturesList();
+        renderIbaArchive();
+        showToast(`"${data.name}" salvato nei Cocktail Signature!`, '⚗️');
+      });
+
+      document.getElementById('btnCopySigRecipe').addEventListener('click', () => {
+        copyToClipboard(formatSignaturePlainText(collectSignatureFormData()));
+      });
+
+      document.getElementById('btnSendSigToBatch').addEventListener('click', () => {
+        const data = collectSignatureFormData();
+        const specs = data.ingredients.map(i => ({ ing: i.name, ml: i.ml }));
+        closeSignatureModal();
+        loadRecipeIntoBatch(data.name, specs);
+      });
+
+      // Lingua, Modale Guida & Download
+      document.getElementById('langIT').addEventListener('click', () => applyLanguage('it'));
+      document.getElementById('langEN').addEventListener('click', () => applyLanguage('en'));
+      document.getElementById('btnDownloadTop').addEventListener('click', exportStandaloneHtml);
+      document.getElementById('btnDownloadFooter').addEventListener('click', exportStandaloneHtml);
+
+      const guideModal = document.getElementById('guideModal');
+      document.getElementById('btnOpenGuide').addEventListener('click', () => {
+        guideModal.classList.remove('hidden');
+        guideModal.classList.add('flex');
+      });
+      ['btnCloseGuide', 'btnCloseGuideBottom'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          guideModal.classList.add('hidden');
+          guideModal.classList.remove('flex');
+        });
+      });
+      guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) {
+          guideModal.classList.add('hidden');
+          guideModal.classList.remove('flex');
+        }
+      });
+
+      // INIZIALIZZAZIONE COMPLETA
+      loadBatchPreset('negroni');
+
+      addCostRow('Gin London Dry', 22.00, 700, 30);
+      addCostRow('Vermouth Rosso', 14.50, 750, 30);
+      addCostRow('Bitter Campari', 16.00, 700, 30);
+      recalcCost();
+
+      recalcSyrup();
+      recalcAcid();
+      recalcConverter();
+
+      addAbvRow('Gin London Dry', 45, 42);
+      addAbvRow('Vermouth Rosso', 30, 16);
+      addAbvRow('Bitter', 15, 25);
+      recalcAbv();
+
+      generateLeftoverCocktails();
+      loadSignaturesFromStorage();
+      renderSavedSignaturesList();
+      renderIbaArchive();
+      applyLanguage('it');
+    })();
+  </script>
+</body>
+</html>
